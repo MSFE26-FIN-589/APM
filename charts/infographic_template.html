@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cigna Investment Thesis - Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  /* Palette: team navy and orange plus navy tints only. */
+  :root {
+    --navy: #13294B; --navy3: #4A6A9B; --navy4: #8A94A6; --navy5: #C5CCD8; --navy6: #E6E9EF;
+    --orange: #E84A27; --body: #3C4A60;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #d9dde4; color: var(--navy); -webkit-font-smoothing: antialiased; }
+  .page { width: 816px; height: 1056px; margin: 24px auto; position: relative; overflow: hidden; box-shadow: 0 2px 18px rgba(0,0,0,.15); }
+  body.print { background: #fff; }
+  body.print .page { margin: 0; box-shadow: none; display: none; }
+  body.print .page.show { display: block; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .cap { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  svg text { font-family: Inter, sans-serif; }
+  h2 { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; padding-top: 9px; border-top: 2px solid currentColor; }
+  h2 .k { color: var(--orange); font-size: 10.5px; letter-spacing: .16em; font-weight: 800; }
+  h2 .t { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  h2 .r { margin-left: auto; font-size: 11px; font-weight: 500; }
+  .chart-h { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .chart-s { font-size: 11px; margin-top: 2px; }
+
+  /* ---------- Page 1: navy ---------- */
+  .p1 { background: var(--navy); color: #fff; padding: 40px 48px 0; }
+  .p1 .mast { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.28); padding-bottom: 10px; color: var(--navy5); }
+  .p1 h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 54px; line-height: .98; letter-spacing: -.02em; margin-top: 22px; }
+  .p1 h1 span { color: var(--orange); }
+  .p1 .dek { font-size: 14px; line-height: 1.5; color: var(--navy5); width: 660px; margin-top: 12px; }
+  .hero { display: grid; grid-template-columns: 372px 1fr; margin-top: 18px; border-top: 1px solid rgba(255,255,255,.28); }
+  .hero .big { padding: 12px 24px 10px 0; border-right: 1px solid rgba(255,255,255,.28); }
+  .hero .big b { display: block; font-size: 104px; line-height: .9; font-weight: 800; letter-spacing: -.045em; color: #fff; }
+  .hero .big b sup { font-size: 46px; vertical-align: 40px; letter-spacing: 0; margin-right: 4px; color: var(--orange); }
+  .hero .big p { font-size: 12.5px; color: var(--navy5); margin-top: 8px; line-height: 1.45; }
+  .hero .big p strong { color: #fff; font-weight: 600; }
+  .hero .side { display: grid; grid-template-rows: repeat(3, 1fr); }
+  .hero .side div { display: flex; align-items: center; gap: 14px; padding: 7px 0 7px 24px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .hero .side div:last-child { border-bottom: 0; }
+  .hero .side b { font-size: 30px; font-weight: 800; letter-spacing: -.03em; min-width: 108px; }
+  .hero .side b small { font-size: 20px; color: var(--navy4); font-weight: 600; letter-spacing: 0; }
+  .hero .side span { font-size: 12px; color: var(--navy5); line-height: 1.4; }
+  .p1 h2 .r, .p1 .chart-s { color: var(--navy4); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; }
+  .p1 .foot { position: absolute; left: 48px; right: 48px; bottom: 16px; font-size: 9.5px; color: var(--navy4); display: flex; justify-content: space-between; }
+
+  /* ---------- Page 2: white ---------- */
+  .p2 { background: #fff; padding: 40px 48px 0; }
+  .p2 .mast { display: flex; justify-content: space-between; border-bottom: 1px solid var(--navy5); padding-bottom: 10px; color: var(--navy3); }
+  .p2 h2 .r, .p2 .chart-s { color: var(--navy3); }
+  .p2 h2.first { margin-top: 18px; }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .reason { display: grid; grid-template-columns: 50px 1fr; padding: 14px 0 12px; border-bottom: 1px solid var(--navy6); }
+  .reason .n { font-family: 'Source Serif 4', serif; font-size: 46px; line-height: .85; font-weight: 400; color: var(--navy5); }
+  .reason h3 { font-size: 14.5px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; }
+  .reason p { font-size: 11.5px; line-height: 1.45; color: var(--body); margin-top: 3px; }
+  .reason svg { margin-top: 8px; display: block; }
+  .val { display: grid; grid-template-columns: 1fr 196px; gap: 30px; margin-top: 10px; }
+  .watch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 12px; }
+  .watch div { border-top: 3px solid var(--navy); padding-top: 8px; }
+  .watch div:first-child { border-top-color: var(--orange); }
+  .watch b { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+  .watch span { display: block; font-size: 11px; line-height: 1.45; color: var(--body); margin-top: 4px; }
+  .p2 .foot { position: absolute; left: 48px; right: 48px; bottom: 16px; font-size: 9.5px; line-height: 1.45; color: var(--navy3); border-top: 1px solid var(--navy6); padding-top: 7px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 ============================ -->
+<div class="page p1" id="page1">
+  <div class="mast cap"><span>The Cigna Group · NYSE: CI</span><span>Investment thesis</span><span>December 2026</span></div>
+  <h1>Sell growth at 4.6 times.<br><span>Buy it at 1.</span></h1>
+  <p class="dek">We recommend selling Walmart and buying The Cigna Group. Adjusted for expected earnings growth, Walmart costs 4.6 times its growth rate and Cigna about 1. Our models see growth cooling while inflation stays above 4%, the regime in which essential businesses that can reprice hold up best.</p>
+
+  <div class="hero">
+    <div class="big">
+      <b class="num"><sup>$</sup>318</b>
+      <p><strong>Our 6–9 month price target,</strong> 18% above today's $270, and below both the Street's $343 and our long-term value.</p>
+    </div>
+    <div class="side">
+      <div><b class="num">$416</b><span>Long-term value per share in our discounted-cash-flow base case, +54%</span></div>
+      <div><b class="num">71%</b><span>Share of 20,000 simulated outcomes that end above today's price</span></div>
+      <div><b class="num">19<small> / 0</small></b><span>Analysts rating Cigna a buy, against none rating it a sell (7 holds)</span></div>
+    </div>
+  </div>
+
+  <h2><span class="k">01</span><span class="t">The macro call: stagflation</span><span class="r">Models re-estimated on data through Oct 2026</span></h2>
+  <div class="two">
+    <div><div class="chart-h">Growth cools: new orders drift toward 52</div><div class="chart-s">ISM New Orders; above 50 = growth. Shaded: model ranges.</div><svg id="ism" width="344" height="134"></svg></div>
+    <div><div class="chart-h">Inflation holds above 4% into early 2027</div><div class="chart-s">CPI, year-on-year %. Shaded: model ranges.</div><svg id="cpi" width="344" height="134"></svg></div>
+  </div>
+  <svg id="scen" width="720" height="58" style="margin-top:6px;display:block"></svg>
+
+  <h2><span class="k">02</span><span class="t">The swap: Walmart out, Cigna in</span><span class="r">Reference prices WMT $133, CI $270</span></h2>
+  <svg id="swap" width="720" height="128" style="margin-top:8px;display:block"></svg>
+
+  <div class="foot"><span>Sources: ISM; BLS; Bloomberg (23 Nov 2026); team BVAR, LassoCV, DCF and Monte Carlo models.</span><span>Consumer Staples Team · FIN 419/589</span></div>
+</div>
+
+<!-- ============================ PAGE 2 ============================ -->
+<div class="page p2" id="page2">
+  <div class="mast cap"><span>The Cigna Group · NYSE: CI</span><span>The evidence</span><span>December 2026</span></div>
+
+  <h2 class="first"><span class="k">03</span><span class="t">Four reasons to own Cigna</span><span class="r">Bloomberg data; lighter bars are 2026–27 consensus</span></h2>
+  <div class="reasons">
+    <div class="reason"><div class="n">1</div><div>
+      <h3>Demand that does not depend on the economy</h3>
+      <p>People keep their health plans and prescriptions in a slowdown. Medical membership has held near 18 million for five years.</p>
+      <svg id="r-mem" width="276" height="74"></svg></div></div>
+    <div class="reason"><div class="n">2</div><div>
+      <h3>The largest pharmacy-benefit manager in the U.S.</h3>
+      <p>Express Scripts processes almost a third of the country's prescription claims, scale that rivals cannot easily copy.</p>
+      <svg id="r-pbm" width="276" height="74"></svg></div></div>
+    <div class="reason"><div class="n">3</div><div>
+      <h3>Prices reset every year, so earnings can keep up with inflation</h3>
+      <p>Insurance and pharmacy contracts are repriced annually. Consensus expects earnings per share to rise 46% from 2025 to 2027.</p>
+      <svg id="r-eps" width="276" height="74"></svg></div></div>
+    <div class="reason"><div class="n">4</div><div>
+      <h3>Priced for a crisis that has not happened</h3>
+      <p>Fear of drug-pricing reform has pushed the multiple far below managed-care peers, although Cigna's returns are in line with theirs.</p>
+      <svg id="r-pe" width="276" height="74"></svg></div></div>
+  </div>
+
+  <h2><span class="k">04</span><span class="t">What it is worth</span><span class="r">$ per share</span></h2>
+  <div class="val">
+    <div><div class="chart-h">Every method points above today's price</div><div class="chart-s">Ranges and central values by method; our target is the most conservative central estimate.</div><svg id="field" width="494" height="186"></svg></div>
+    <div><div class="chart-h">71 in 100 outcomes end higher</div><div class="chart-s">20,000 simulations, per 100.</div><svg id="waffle" width="196" height="194"></svg></div>
+  </div>
+
+  <h2><span class="k">05</span><span class="t">What would change our mind</span><span class="r">First check: Q4 earnings, 4 Feb 2027</span></h2>
+  <div class="watch">
+    <div><b>Drug-pricing reform</b><span>January 2027 rules could cut Express Scripts' fees. Our bear case already assumes margin falls to 3.0%.</span></div>
+    <div><b>Client retention</b><span>Losing a large employer or health-plan contract would hit revenue directly.</span></div>
+    <div><b>Medical-cost trend</b><span>Costs rising near 9% a year must be matched by premium increases.</span></div>
+    <div><b>Macro regime</b><span>An ISM rebound with high inflation shifts weight to the 25% expansion scenario, where defensives lag.</span></div>
+  </div>
+
+  <div class="foot">Sources: Bloomberg segment, valuation, analyst and peer data (23 Nov 2026); Drug Channels Institute (Mar 2026); team DCF at 8.3% WACC; P/E scenarios on 2027 consensus EPS of $33.29; PEG: Walmart from Bloomberg, Cigna is 8.2x forward P/E ÷ 8.5% 2027 consensus EPS growth; 20,000-run Monte Carlo simulation. Full methods and assumptions are in the report.</div>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const NS = 'http://www.w3.org/2000/svg';
+const C = { navy: '#13294B', navy3: '#4A6A9B', navy4: '#8A94A6', navy5: '#C5CCD8', navy6: '#E6E9EF', orange: '#E84A27', orangeT: '#F6C3B5' };
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+const $ = id => document.getElementById(id);
+const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* Forecast fan on the navy page: last 24 months of actuals plus the model's median and 68%/90% ranges. */
+function fan(id, s, o) {
+  const svg = $(id), W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  const hist = s.hist.slice(-24), fc = s.fc.slice(0, o.n), all = hist.length + fc.length;
+  const L = 26, R = 44, T = 10, B = 20;
+  const x = sc(0, all - 1, L, W - R), y = sc(o.min, o.max, H - B, T);
+  o.ticks.forEach(t => {
+    el(svg, 'line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: 'rgba(255,255,255,.10)' });
+    el(svg, 'text', { x: L - 6, y: y(t) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: C.navy4 }, t + o.u);
+  });
+  el(svg, 'line', { x1: L, x2: W - R, y1: y(o.ref), y2: y(o.ref), stroke: 'rgba(255,255,255,.55)', 'stroke-dasharray': '3 3' });
+  if (o.refRight) el(svg, 'text', { x: x(hist.length - 1) - 8, y: y(o.ref) - 5, 'text-anchor': 'end', 'font-size': 9.5, fill: C.navy5 }, o.refL);
+  else el(svg, 'text', { x: L + 2, y: y(o.ref) + 12, 'font-size': 9.5, fill: C.navy5 }, o.refL);
+  const i0 = hist.length - 1, last = hist[i0].v;
+  const band = (lo, hi, op) => {
+    const top = [[x(i0), y(last)], ...fc.map((f, i) => [x(i0 + 1 + i), y(f[hi])])];
+    const bot = fc.map((f, i) => [x(i0 + 1 + i), y(f[lo])]).reverse();
+    el(svg, 'path', { d: path(top.concat(bot)) + 'Z', fill: C.orange, 'fill-opacity': op });
+  };
+  band('p05', 'p95', .22); band('p16', 'p84', .38);
+  el(svg, 'line', { x1: x(i0), x2: x(i0), y1: T, y2: H - B, stroke: 'rgba(255,255,255,.25)' });
+  el(svg, 'text', { x: x(i0) + 4, y: T + 8, 'font-size': 9.5, fill: C.navy5 }, 'Forecast →');
+  el(svg, 'path', { d: path(hist.map((h, i) => [x(i), y(h.v)])), fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+  el(svg, 'path', { d: path([[x(i0), y(last)], ...fc.map((f, i) => [x(i0 + 1 + i), y(f.median)])]), fill: 'none', stroke: C.orange, 'stroke-width': 2.2 });
+  el(svg, 'circle', { cx: x(i0), cy: y(last), r: 3.5, fill: '#fff' });
+  el(svg, 'text', { x: x(i0) - 6, y: y(last) - 8, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: '#fff' }, o.fmt(last));
+  const lf = fc[fc.length - 1];
+  el(svg, 'text', { x: x(all - 1) + 5, y: y(lf.median) + 4, 'font-size': 10.5, 'font-weight': 700, fill: C.orange }, o.fmt(lf.median));
+  [[0, hist[0].d, 'start'], [i0, hist[i0].d, 'middle'], [all - 1, lf.d, 'end']].forEach(([i, d, a]) => {
+    const [yy, mm] = d.split('-');
+    el(svg, 'text', { x: x(i), y: H - 5, 'text-anchor': a, 'font-size': 10, fill: C.navy4 }, MON[+mm - 1] + ' ' + yy.slice(2));
+  });
+}
+
+/* Scenario split as one 100% bar. */
+function scen() {
+  const svg = $('scen'), W = 720;
+  const S = [{ n: 'Stagflation', p: 65, d: 'Base case: favours quality and defensive health care', c: C.orange },
+             { n: 'Inflationary expansion', p: 25, d: 'Cyclicals lead; Cigna still reprices', c: C.navy3 },
+             { n: 'Deflation', p: 10, d: 'Recession', c: C.navy4 }];
+  let x0 = 0;
+  S.forEach(s => {
+    const w = W * s.p / 100;
+    el(svg, 'rect', { x: x0, y: 0, width: w - 2, height: 22, fill: s.c });
+    el(svg, 'text', { x: x0 + 8, y: 15.5, 'font-size': 12, 'font-weight': 800, fill: '#fff' }, s.p + '%');
+    if (s.p > 15) {
+      el(svg, 'text', { x: x0 + 44, y: 15.5, 'font-size': 11.5, 'font-weight': 600, fill: '#fff' }, s.n);
+      el(svg, 'text', { x: x0, y: 38, 'font-size': 10.5, fill: C.navy5 }, s.d);
+    } else {
+      el(svg, 'text', { x: x0, y: 38, 'font-size': 10.5, 'font-weight': 600, fill: '#fff' }, s.n);
+    }
+    x0 += w;
+  });
+  el(svg, 'text', { x: 0, y: 55, 'font-size': 10.5, fill: C.navy4 }, 'Scenario probabilities for the next six months (team judgment). Quality is favoured in stagflation and deflation: 75% of outcomes.');
+}
+
+/* Walmart vs Cigna: three paired-bar panels, each on its own scale. */
+function swap() {
+  const svg = $('swap');
+  const P = [
+    { t: 'PEG (P/E ÷ growth)', w: 4.6, c: 1.0, max: 5, f: v => v.toFixed(1) + 'x', note: 'lower is cheaper' },
+    { t: 'Street target upside', w: 4, c: 27, max: 50, f: v => '+' + v + '%', note: 'consensus' },
+    { t: 'Our DCF base case vs. price', w: -56, c: 54, max: 60, f: v => (v > 0 ? '+' : '−') + Math.abs(v) + '%', note: 'long term', div: true },
+  ];
+  const PW = 224, GAP = 24;
+  P.forEach((p, k) => {
+    const x0 = k * (PW + GAP);
+    el(svg, 'text', { x: x0, y: 12, 'font-size': 12, 'font-weight': 700, fill: '#fff' }, p.t);
+    el(svg, 'text', { x: x0 + PW, y: 12, 'text-anchor': 'end', 'font-size': 10, fill: C.navy4 }, p.note);
+    const bx0 = x0 + 58, bw = PW - 58 - 42;
+    let zero = bx0, xs = v => bx0 + Math.abs(v) / p.max * bw;
+    if (p.div) { zero = bx0 + bw / 2; xs = v => zero + v / p.max * (bw / 2); }
+    [['Walmart', p.w, C.navy4], ['Cigna', p.c, C.orange]].forEach(([n, v, c], i) => {
+      const yy = 30 + i * 40;
+      el(svg, 'text', { x: x0, y: yy + 15, 'font-size': 11.5, fill: i ? '#fff' : C.navy5, 'font-weight': i ? 700 : 500 }, n);
+      const a = Math.min(zero, xs(v)), w = Math.abs(xs(v) - zero);
+      el(svg, 'rect', { x: a, y: yy, width: Math.max(w, 1.5), height: 22, fill: c });
+      if (v >= 0) el(svg, 'text', { x: a + w + 6, y: yy + 15.5, 'font-size': 13, 'font-weight': 800, fill: i ? C.orange : '#fff' }, p.f(v));
+      else el(svg, 'text', { x: a + 6, y: yy + 15.5, 'font-size': 13, 'font-weight': 800, fill: C.navy }, p.f(v));
+    });
+    el(svg, 'line', { x1: zero, x2: zero, y1: 24, y2: 100, stroke: 'rgba(255,255,255,.5)' });
+  });
+  el(svg, 'text', { x: 0, y: 124, 'font-size': 10.5, fill: C.navy4 }, 'Forward P/E of 46x vs. 8x on similar expected earnings growth. Walmart is priced like a technology stock; Cigna, for a crisis.');
+}
+
+/* Small columns on the white page; estimates lighter. */
+function cols(id, rows, o) {
+  const svg = $(id), W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  const B = 14, T = 14, n = rows.length, gap = 4, bw = (W - gap * (n - 1)) / n;
+  const y = sc(0, o.max, H - B, T);
+  rows.forEach((r, i) => {
+    const xx = i * (bw + gap), hi = o.hi && o.hi(i);
+    el(svg, 'rect', { x: xx, y: y(r.v), width: bw, height: H - B - y(r.v), fill: r.est ? C.navy5 : (hi ? C.orange : C.navy) });
+    if (o.label(i)) el(svg, 'text', { x: xx + bw / 2, y: y(r.v) - 3, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: hi ? C.orange : C.navy }, o.f(r.v));
+    el(svg, 'text', { x: xx + bw / 2, y: H - 2, 'text-anchor': 'middle', 'font-size': 9, fill: C.navy3 }, r.y.replace('20', "'"));
+  });
+}
+function pbm() {
+  const svg = $('r-pbm'), W = 276, fills = [C.orange, C.navy, C.navy3, C.navy5];
+  let x0 = 0;
+  D.cigna.share.forEach((s, i) => {
+    const w = W * s.v / 100;
+    el(svg, 'rect', { x: x0, y: 12, width: w - 2, height: 30, fill: fills[i] });
+    el(svg, 'text', { x: x0 + 6, y: 32, 'font-size': 13, 'font-weight': 800, fill: i === 3 ? C.navy : '#fff' }, s.v + '%');
+    el(svg, 'text', { x: x0, y: 56, 'font-size': 10, 'font-weight': i ? 500 : 700, fill: i ? C.navy3 : C.navy }, s.n.replace(' (Cigna)', '').replace('CVS ', ''));
+    x0 += w;
+  });
+  el(svg, 'text', { x: 0, y: 71, 'font-size': 9.5, fill: C.navy3 }, 'Share of U.S. prescription claims, 2025');
+}
+function pe() {
+  const svg = $('r-pe'), W = 276, L = 78;
+  const R = [['Cigna', 8.2, C.orange], ['Elevance', 12.6, C.navy3], ['UnitedHealth', 14.5, C.navy3]];
+  const x = sc(0, 16, L, W - 34);
+  R.forEach(([n, v, c], i) => {
+    const yy = 4 + i * 19;
+    el(svg, 'text', { x: 0, y: yy + 11, 'font-size': 10.5, 'font-weight': i ? 500 : 700, fill: C.navy }, n);
+    el(svg, 'rect', { x: L, y: yy, width: x(v) - L, height: 14, fill: c });
+    el(svg, 'text', { x: x(v) + 5, y: yy + 11, 'font-size': 10.5, 'font-weight': 700, fill: i ? C.navy : C.orange }, v.toFixed(1) + 'x');
+  });
+  el(svg, 'text', { x: 0, y: 71, 'font-size': 9.5, fill: C.navy3 }, 'Forward P/E. Return on equity: Cigna 16%, peers 13–18%');
+}
+
+/* Valuation number line. */
+function field() {
+  const svg = $('field'), W = 494, L = 136, R = 14, x = sc(200, 520, L, W - R);
+  const rows = [
+    { n: '6–9 month P/E scenarios', lo: 240, hi: 366, pts: [[240, 'Bear'], [333, 'Base'], [366, 'Bull']], mid: [318, 'Our target $318'], hl: true },
+    { n: 'Analyst targets', lo: 297, hi: 400, mid: [343, 'Consensus $343'], midRight: true },
+    { n: "Cigna's own P/E range", lo: 264, hi: 363, note: '8–11x 2027 EPS' },
+    { n: 'DCF, long term', lo: 260, hi: 502, pts: [[260, 'Bear'], [502, 'Bull']], mid: [416, 'Base $416'] },
+  ];
+  [200, 250, 300, 350, 400, 450, 500].forEach(t => {
+    el(svg, 'line', { x1: x(t), x2: x(t), y1: 14, y2: 160, stroke: C.navy6 });
+    el(svg, 'text', { x: x(t), y: 176, 'text-anchor': 'middle', 'font-size': 10, fill: C.navy3 }, '$' + t);
+  });
+  el(svg, 'line', { x1: x(270), x2: x(270), y1: 14, y2: 162, stroke: C.navy, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+  el(svg, 'text', { x: x(270), y: 10, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: C.navy }, 'Today $270');
+  rows.forEach((r, i) => {
+    const yy = 40 + i * 34;
+    el(svg, 'text', { x: 0, y: yy + 4, 'font-size': 11, 'font-weight': r.hl ? 700 : 500, fill: C.navy }, r.n);
+    el(svg, 'rect', { x: x(r.lo), y: yy - 4, width: x(r.hi) - x(r.lo), height: 8, fill: r.hl ? C.orangeT : C.navy5 });
+    (r.pts || []).forEach(([v, l]) => {
+      el(svg, 'circle', { cx: x(v), cy: yy, r: 3.5, fill: '#fff', stroke: r.hl ? C.orange : C.navy, 'stroke-width': 1.5 });
+      const side = !r.hl && l === 'Bear';
+      el(svg, 'text', { x: side ? x(v) - 7 : x(v), y: side ? yy + 3.5 : yy + 16, 'text-anchor': side ? 'end' : 'middle', 'font-size': 9.5, fill: C.navy3 }, l);
+    });
+    if (r.mid) {
+      el(svg, 'circle', { cx: x(r.mid[0]), cy: yy, r: r.hl ? 7 : 5.5, fill: r.hl ? C.orange : C.navy, stroke: '#fff', 'stroke-width': 2 });
+      if (r.midRight) el(svg, 'text', { x: x(r.hi) + 6, y: yy + 4, 'font-size': 10.5, 'font-weight': 700, fill: C.navy }, r.mid[1]);
+      else el(svg, 'text', { x: x(r.mid[0]), y: yy - 11, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: r.hl ? C.orange : C.navy }, r.mid[1]);
+    }
+    if (r.note) el(svg, 'text', { x: x(r.hi) + 6, y: yy + 4, 'font-size': 9.5, fill: C.navy3 }, r.note);
+  });
+}
+
+/* Monte Carlo per 100 runs: 71 above $270, 15 lose 20% or more, 14 in between. */
+function waffle() {
+  const svg = $('waffle'), s = 12.5, g = 2.6;
+  for (let i = 0; i < 100; i++) {
+    const r = Math.floor(i / 10), c = i % 10;
+    el(svg, 'rect', { x: c * (s + g), y: 8 + r * (s + g), width: s, height: s, fill: i < 71 ? C.navy : i < 85 ? C.navy5 : C.orange });
+  }
+  [[C.navy, '71 end above $270', 0, 176], [C.navy5, '14 small loss', 0, 190], [C.orange, '15 lose 20%+', 86, 190]].forEach(([f, t, xx, ly]) => {
+    el(svg, 'rect', { x: xx, y: ly - 8, width: 8, height: 8, fill: f });
+    el(svg, 'text', { x: xx + 12, y: ly, 'font-size': 10, fill: C.navy }, t);
+  });
+}
+
+function draw() {
+  const M = D.macro, G = D.cigna;
+  fan('ism', M.ism, { n: 9, min: 40, max: 64, ticks: [40, 50, 60], u: '', ref: 50, refL: '', refRight: true, fmt: v => v.toFixed(1) });
+  fan('cpi', M.cpi, { n: 12, min: 0, max: 7, ticks: [0, 2, 4, 6], u: '%', ref: 2, refL: 'Fed 2% target', refBelow: true, fmt: v => v.toFixed(1) + '%' });
+  scen(); swap();
+  cols('r-mem', G.seg.map(r => ({ y: r.y, v: r.mem, est: r.est })), { max: 22, f: v => v.toFixed(1) + 'M', label: i => i === 0 || i === 6 });
+  pbm();
+  cols('r-eps', G.fin.map(r => ({ y: r.y, v: r.eps, est: r.est })), { max: 36, f: v => '$' + v.toFixed(2), label: i => i === 0 || i === 3 || i === 5, hi: i => i === 3 });
+  pe(); field(); waffle();
+}
+const q = new URLSearchParams(location.search);
+if (q.has('page')) { document.body.classList.add('print'); $('page' + q.get('page')).classList.add('show'); }
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(draw, draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{natbib}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{tikz}
+
+\onehalfspacing
+\setlength{\parindent}{0.25in}
+\setlength{\parskip}{0.05in}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{FIN 419/589 -- Applied Portfolio Management}
+\fancyhead[R]{Consumer Staples Team}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{A Case for Cigna}\\
+\large Buy The Cigna Group (CI) and Sell Walmart (WMT)}
+\author{Arnav Aggarwal \and Devminda Abeynayake \and Saahit Karumuri \and Pradeep Gandhe\\
+\\Gies College of Business\\University of Illinois Urbana-Champaign\\
+FIN 419/589: Applied Portfolio Management\\Professor Richard Excell}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+% Two-page infographic summary (charts/infographic_template.html; build with charts/build_charts.py,
+% render with charts/render_infographic.py)
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{figures/charts/cigna_thesis_p1.png}};
+\end{tikzpicture}
+\null
+\newpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{figures/charts/cigna_thesis_p2.png}};
+\end{tikzpicture}
+\null
+\newpage
+\tableofcontents
+\newpage
+
+%==========================================================================
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+We recommend buying The Cigna Group (CI), selling Walmart (WMT) to fund the purchase, and continuing to hold Dollar General (DG). The rotation exchanges a highly valued retailer with limited upside for a lower-multiple health-care company with a stronger expected return and a defensive demand base, while keeping the portfolio's overall defensive posture intact.
+
+Our macroeconomic base case for the next six months is stagflation: growth that is above trend but slowing, and inflation that is above target and sticky. We assign 65\% probability to stagflation, 25\% to an inflationary expansion, and 10\% to deflation. Since our November presentation we have re-estimated both of our forecasting models on data through October 2026. The updated results strengthen the base case. Our growth model projects the ISM New Orders index easing from 55.5 in October to about 52.3 by April 2027, still above the 50 expansion line but clearly decelerating. CPI inflation rose to 3.95\% year over year in October, and our inflation model projects it to stay near 4.2--4.4\% through February 2027 before easing to roughly 3.4\% by April 2027. Relative to the forecasts underlying our presentation, the new data point to slightly weaker growth and materially higher inflation over the same months.
+
+Quality and defensive health care are favored in 75\% of our scenario distribution. Cigna combines essential health-care demand, the largest U.S. pharmacy-benefit manager (Express Scripts, about 31\% of U.S. prescription claims), and employer-focused insurance whose prices reset annually. It trades at roughly 8 times forward earnings. Our 6--9 month price target is \$318, about 18\% above the \$270 reference price, derived from a probability-weighted earnings-multiple analysis (bear \$240, base \$333, bull \$366). Our long-term discounted-cash-flow (DCF) analysis values Cigna at \$416 in the base case. A 20,000-run Monte Carlo simulation produces a median value of \$342 with 71\% of outcomes above today's price, but also a 15\% chance of a loss of 20\% or more. The downside is real, chiefly from pharmacy-benefit reform.
+
+Walmart funds the trade. It is an excellent business, but at about 46 times forward earnings and 75 times free cash flow, it is expensive even after adjusting for growth: its price/earnings-to-growth (PEG) ratio is 4.6x, against about 1.0x for Cigna. Our base DCF value of \$58 is 56\% below the \$133 reference price, and Street targets imply only about 4\% upside. Dollar General remains a hold as a defensive staple for a consumer whose wage growth (3.0\%) now trails inflation (3.95\%).
+
+\begin{table}[H]
+\centering
+\caption{Summary of Portfolio Recommendations}
+\begin{tabular}{p{2.4cm}p{1.3cm}p{1.9cm}p{1.4cm}p{6.0cm}}
+\toprule
+Company & Ticker & Reference Price & Action & Principal Rationale \\
+\midrule
+The Cigna Group & CI & \$270 & Buy & Quality health care at about 8x earnings; \$318 target (+18\%); resilient demand \\
+Walmart & WMT & \$133 & Sell & 46x forward earnings (PEG 4.6x vs.\ about 1.0x for Cigna); base DCF \$58; about 4\% upside to Street targets \\
+Dollar General & DG & -- & Hold & Defensive staple exposure for a squeezed consumer \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Note.} Prices and valuation metrics are reference values from our November 2026 presentation, not live market quotations. Macroeconomic forecasts use data available as of 8 December 2026.
+
+%==========================================================================
+\section{Background}
+
+\subsection{Investment Approach}
+The Real Client Managed Portfolio follows a top-down process. We first assess the macroeconomic regime, then identify sectors and industries likely to outperform in that regime, and finally evaluate individual companies on fundamentals and valuation. Our recommendation combines quantitative growth and inflation forecasting, industry analysis, qualitative company research, scenario-based valuation, and a funding decision at the portfolio level.
+
+\subsection{Mandate and Existing Holdings}
+The Consumer Staples Team is responsible for the portfolio's consumer-staples exposure, currently Walmart and Dollar General. Our task was to review these holdings and identify a trade that improves expected return without abandoning the defensive role the allocation plays in the portfolio. We looked beyond our sector for a quality defensive company, which led us to health care and to Cigna. Selling Walmart funds the Cigna purchase, so the trade does not increase the portfolio's overall equity exposure.
+
+\subsection{Recommendation at a Glance}
+The proposed rotation rests on three conclusions:
+\begin{enumerate}[leftmargin=*]
+\item Our macroeconomic outlook, updated with the latest data, places a premium on quality and defensive health care in a stagflationary base case.
+\item Cigna's insurance and pharmacy-benefit businesses provide essential-demand exposure at a valuation far more attractive than Walmart's.
+\item Walmart's high earnings multiple and low modeled upside make it an expensive source of defensive exposure; Dollar General continues to serve that role at a lower cost.
+\end{enumerate}
+
+%==========================================================================
+\section{Economic Outlook and Forecasting Models}
+
+\subsection{Framework}
+We use the Investment Clock framework, which classifies the economy by the direction of growth and inflation relative to trend. Rising growth with falling inflation corresponds to recovery; rising growth with rising inflation to overheating (inflationary expansion); falling growth with rising inflation to stagflation; and falling growth with falling inflation to reflation (deflationary conditions). Each regime has historically favored different sectors and investment styles, which lets us connect our macroeconomic forecasts to portfolio positioning.
+
+We measure growth with the ISM manufacturing New Orders index, a timely, forward-looking survey of business activity in which readings above 50 indicate expansion. We measure inflation with the Consumer Price Index for All Urban Consumers (CPI-U, seasonally adjusted), expressed as the year-over-year percentage change.
+
+\subsection{Recent Economic Data}
+At the time of our presentation, growth was above trend (ISM New Orders at 55.5 in October) and inflation was elevated and rising (CPI at 3.7\% year over year in September; ISM prices paid at 75.2 in October). Markets were anticipating a Federal Reserve rate increase at the December meeting. The data released since then sharpen this picture:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Inflation accelerated.} CPI rose to 3.95\% year over year in October, and its three-month annualized pace reached 5.7\%. Pipeline pressure remains high: unprocessed producer prices are up 17\% from a year earlier, and the New York Fed's Global Supply Chain Pressure Index (1.08 in November) remains well above its long-run average of zero.
+\item \textbf{Growth is still firm, but leading indicators are softening.} ISM New Orders rose to 56.9 in November and initial jobless claims remain low (about 194,000 per week on average in November). However, building permits are down 8.5\% from a year earlier, the 10-year minus 2-year Treasury spread has narrowed from 0.41 to 0.18 percentage points since September, financial conditions have tightened modestly, and the S\&P 500 has fallen about 4\% since August.
+\item \textbf{Energy has come off its peak.} WTI crude averaged about \$102 per barrel in October and eased to about \$89 in November. Market-implied 10-year inflation expectations declined from 2.34\% to 2.13\% over the same period. A sustained energy decline is the main route to our deflationary bear scenario.
+\item \textbf{The consumer is squeezed.} Average hourly earnings are up 3.0\% year over year, below the 3.95\% CPI inflation rate, implying falling real wages.
+\end{itemize}
+
+\subsection{Data}
+Both models are estimated on monthly data. Daily and weekly series are converted to monthly frequency (monthly averages or end-of-month values), and all series are aligned on a common month-end calendar. Table~\ref{tab:data} lists the inputs; full source details appear in Appendix~\ref{app:data}. For this report, both models were re-estimated on a refreshed dataset that extends every series by roughly three months beyond the data used for our presentation. The estimation samples now end in October 2026, the latest month for which every input is available.
+
+\begin{table}[H]
+\centering
+\caption{Model Inputs}
+\label{tab:data}
+\begin{tabular}{p{2.3cm}p{6.0cm}p{6.0cm}}
+\toprule
+Model & Target & Predictors \\
+\midrule
+Growth (BVAR) & ISM New Orders index (Sep 1996 -- Oct 2026, 362 months) & 10Y--2Y Treasury spread, initial jobless claims, S\&P 500, Chicago Fed National Financial Conditions Index (NFCI), building permits \\
+\addlinespace
+Inflation (LassoCV) & CPI-U, seasonally adjusted (Mar 2006 -- Oct 2026, 248 months) & Unprocessed PPI, WTI crude oil, 5-year and 10-year Treasury breakeven inflation, average hourly earnings, Global Supply Chain Pressure Index \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Growth Model: Bayesian Vector Autoregression}
+We forecast ISM New Orders with a Bayesian vector autoregression (BVAR). A VAR models each variable as a function of its own past values and the past values of every other variable in the system, so the forecast reflects the joint dynamics of growth, labor-market, financial-market, and housing indicators rather than ISM's history alone. With six variables and up to twelve monthly lags, an unrestricted VAR would have far more parameters than the data can reliably pin down. The Bayesian approach addresses this by shrinking coefficients toward a simple benchmark (the ``Minnesota'' prior, under which each series behaves roughly like a random walk) unless the data provide strong evidence otherwise. The degree of shrinkage is chosen from the data by maximizing the model's marginal likelihood \citep{glp2015}. Trending series (claims, the S\&P 500, permits) enter in logarithms, and the extreme COVID-19 observations of 2020 are handled with the volatility-scaling method of \citet{lenzaprimiceri2020} rather than by editing the data.
+
+\textbf{Model selection and testing.} To evaluate the model honestly, we held out the most recent 24 months (November 2024 -- October 2026) entirely. We estimated candidate models with 3, 6, and 12 lags on the earlier data only, forecast the full 24-month hold-out period from its starting point, and compared the results with two naive benchmarks: a random walk (no change from the last observation) and the historical average. The 12-lag model performed best and was then re-estimated on the full sample to produce the forecast.
+
+\begin{table}[H]
+\centering
+\caption{Growth Model Out-of-Sample Accuracy (hold-out period Nov 2024 -- Oct 2026)}
+\label{tab:ismtest}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{RMSE (ISM points)} & \multicolumn{2}{c}{MAE (ISM points)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & 24 months & First 6 months & 24 months & First 6 months \\
+\midrule
+BVAR, 12 lags (selected) & \textbf{3.51} & \textbf{3.21} & \textbf{3.14} & 2.77 \\
+BVAR, 6 lags & 4.15 & 3.24 & 3.46 & 2.80 \\
+BVAR, 3 lags & 4.54 & 3.46 & 3.66 & 2.86 \\
+Naive: random walk & 5.44 & 3.25 & 4.25 & \textbf{2.63} \\
+Naive: historical mean & 5.05 & 6.04 & 4.11 & 5.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over the full 24-month hold-out period the selected BVAR reduces forecast error by 30\% relative to the best naive benchmark. Over the first six months alone, its accuracy is roughly equal to a random walk. We therefore read the model as most informative about the direction and medium-term path of growth, not as a precise month-by-month predictor.
+
+\textbf{Forecast.} Figure~\ref{fig:ism} shows the updated forecast. The median path declines steadily from the October reading of 55.5 to 52.3 by April 2027 and 51.7 by July 2027. Growth remains in expansion territory but loses momentum, which is the ``growth falling'' half of the stagflation regime. The 68\% interval at the six-month horizon spans roughly 46 to 58, so a move below 50 is a meaningful possibility. The November ISM reading of 56.9, released after our estimation sample ends, came in above the model's one-month-ahead median of 54.3 but within its 68\% interval. It is a reminder that the slowdown has not yet begun in the survey data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/ism_forecast.png}
+\caption{ISM New Orders index: actual values and nine-month BVAR forecast with 68\% and 90\% intervals.}
+\label{fig:ism}
+\end{figure}
+
+\textbf{What drives the forecast.} Figure~\ref{fig:ismdrivers} ranks the predictors by the effect of a typical (one standard deviation) move on ISM. After ISM's own recent value, the strongest signals come from recent changes in the S\&P 500 (rising equities predict stronger new orders), initial jobless claims (rising claims predict weaker orders), and financial conditions (tighter conditions predict weaker orders). Each of these has moved in a growth-negative direction since our presentation, which explains the downward slope of the forecast.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_ism_predictors.png}
+\caption{BVAR growth model: strongest predictors of ISM New Orders, measured as the effect of a one-standard-deviation move in each lagged variable.}
+\label{fig:ismdrivers}
+\end{figure}
+
+\subsection{Inflation Model: LassoCV with HAR Features}
+We forecast CPI with a cross-validated Lasso regression (LassoCV). The model predicts cumulative CPI inflation over each horizon from one to twelve months ahead, with a separate model estimated for each horizon. Each of the seven inflation-related variables contributes three candidate predictors, its value last month, its average over the last three months, and its average over the last twelve months, for 21 candidates in total. This ``heterogeneous autoregressive'' (HAR) structure lets the model distinguish short-lived shocks from persistent trends. The Lasso penalty shrinks weak predictors to exactly zero, so the model selects the few that carry genuine forecasting power. The strength of the penalty is chosen by time-series cross-validation, which never uses future data to fit past observations. COVID-era observations are down-weighted rather than removed.
+
+\textbf{Testing.} We evaluated the model with a rolling out-of-sample backtest over the final twelve forecast dates in the sample. At each date the model was re-estimated using only data available at that time and then scored against realized inflation. We compared it with a naive benchmark that projects recent inflation forward and with a simpler HAR regression using only CPI, PPI, and oil.
+
+\begin{table}[H]
+\centering
+\caption{Inflation Model: Reduction in Forecast Error vs. Naive Benchmark, by Horizon}
+\label{tab:cpitest}
+\begin{tabular}{lcccccccc}
+\toprule
+Horizon (months) & 1 & 2 & 3 & 4 & 5 & 6 & 9 & 12 \\
+\midrule
+LassoCV & 0\% & 25\% & 40\% & 43\% & 12\% & $-$19\% & $-$76\% & $-$92\% \\
+HAR (CPI, PPI, oil) & $-$23\% & 5\% & 24\% & 30\% & 3\% & $-$27\% & $-$74\% & $-$89\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+{\footnotesize Positive values indicate lower root-mean-squared error than the naive benchmark.}
+\end{table}
+
+The LassoCV model clearly outperforms the naive benchmark at horizons of two to five months, cutting forecast error by up to 43\%, and it outperforms the simpler HAR regression at almost every horizon. Beyond six months, however, it underperforms the naive benchmark in the test window. The test window covers a period of unusually volatile inflation and includes only twelve forecast dates, so this result should not be over-interpreted. Even so, we place the most weight on the model's near-term path and treat its forecasts beyond six months with caution.
+
+\textbf{Forecast.} Figure~\ref{fig:cpi} converts the model's forecasts into year-over-year inflation. The median projection holds CPI inflation near 4.2--4.4\% from November 2026 through February 2027, then eases to about 3.4\% by April 2027 as the large price increases of spring 2026 drop out of the year-over-year comparison. The 90\% interval at the six-month horizon is roughly 2.5\% to 4.4\%. In other words, the model sees little chance that inflation returns to the Federal Reserve's 2\% target within our investment horizon. The re-acceleration in the second half of 2027 lies in the range where the model is least reliable and should be read as a risk rather than a forecast.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/cpi_forecast.png}
+\caption{CPI inflation (year over year): actual values and twelve-month LassoCV forecast with 68\% and 90\% intervals.}
+\label{fig:cpi}
+\end{figure}
+
+\textbf{What drives the forecast.} Of the 21 candidate predictors, the twelve-month model retains five (Figure~\ref{fig:cpidrivers}): the Global Supply Chain Pressure Index (recent and twelve-month average) and the 5-year and 10-year Treasury breakeven inflation rates. The opposite signs on the 5-year (positive) and 10-year (negative) breakevens mean the model responds to the gap between near-term and long-term inflation expectations: when markets expect more inflation over the next five years than over the next ten, realized inflation tends to be higher. Supply-chain pressure remains elevated, which keeps the forecast above 4\% in the near term.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_cpi_predictors.png}
+\caption{LassoCV inflation model (12-month horizon): predictors retained by the Lasso penalty and their coefficients.}
+\label{fig:cpidrivers}
+\end{figure}
+
+\subsection{What Changed Since Our Presentation}
+Table~\ref{tab:change} compares the forecasts underlying our presentation, which used data through August 2026, with the updated forecasts for the same calendar months. Growth is marginally weaker, and inflation is materially higher, by roughly 0.5--0.7 percentage points. Both revisions move the outlook further toward stagflation.
+
+\begin{table}[H]
+\centering
+\caption{Forecast Revisions: Presentation vs. Updated Models (median forecasts)}
+\label{tab:change}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{ISM New Orders} & \multicolumn{2}{c}{CPI inflation, y/y} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Target month & Presentation & Updated & Presentation & Updated \\
+\midrule
+December 2026 & 53.7 & 53.6 & 3.7\% & 4.2\% \\
+February 2027 & 53.1 & 52.7 & 3.7\% & 4.4\% \\
+May 2027 & 52.3 & 52.1 & 2.5\% & 3.2\% \\
+\midrule
+Latest actual & 53.7 (Aug) & 55.5 (Oct) & 3.35\% (Aug) & 3.95\% (Oct) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenarios and Portfolio Implications}
+We translate the model output into three scenarios for the next six months. The probabilities reflect the team's judgment, informed by the forecasts above and by risks the models cannot capture, such as policy decisions and energy shocks. They are not direct outputs of the models. The updated forecasts are consistent with our base case, and we maintain the scenario weights from our presentation.
+
+\begin{table}[H]
+\centering
+\caption{Macroeconomic Scenarios and Portfolio Implications}
+\begin{tabular}{p{2.4cm}p{2.05cm}p{3.8cm}p{4.65cm}}
+\toprule
+Scenario & Probability & Economic Description & Portfolio Implication \\
+\midrule
+Base: Stagflation & 65\% & Sticky inflation; Federal Reserve tightening slows growth & Favors quality, defensive health care, staples, and energy \\
+\addlinespace
+Bull: Inflationary expansion & 25\% & Energy-led inflation; growth re-accelerates in 2027 & Cyclicals and momentum outperform; defensives lag, though Cigna reprices annually \\
+\addlinespace
+Bear: Deflation & 10\% & Energy prices fall; an AI-investment slowdown tips the economy into recession & Staples, health care, and utilities hold up; job losses shrink employer health plans \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quality is favored in both the stagflation and deflation scenarios, which together account for 75\% of the distribution. This supports rotating capital toward a quality health-care company. The main risk to the base case is the inflationary-expansion scenario. November's strong ISM reading is consistent with it, and we will monitor it closely.
+
+\subsection{Model Limitations}
+Both models carry substantial uncertainty, and their intervals widen quickly with the forecast horizon. They are estimated on historical relationships that can shift, particularly around supply shocks, policy changes, and geopolitical events, and the COVID-19 period required special treatment in both. The growth model's six-month accuracy is similar to a naive random walk, and the inflation model's advantage is concentrated in the first five months. We therefore use the models to establish the direction of growth and inflation and the balance of risks, and we combine them with judgment in setting scenario weights.
+
+%==========================================================================
+\section{Sector and Industry Analysis}
+
+\subsection{Health Care: Defensive Demand with Pricing and Cost Risks}
+Health care is a mature industry with steady growth. Consumers continue to need medical care and prescription drugs through economic slowdowns, which makes the sector relatively defensive. U.S. health spending is projected at \$6.0 trillion in 2026, or 18.7\% of GDP, rising to 20.6\% of GDP by 2034. The industry also faces significant cost and regulatory pressure: PwC projects a medical cost trend of about 9\% in 2027, and pharmacy-benefit-manager (PBM) reform and new Centers for Medicare \& Medicaid Services (CMS) audit rules are reshaping the economics of drug benefits.
+
+\begin{table}[H]
+\centering
+\caption{Health-Care Industry Structure}
+\begin{tabular}{p{2.5cm}p{2.3cm}p{9.0cm}}
+\toprule
+Competitive Force & Assessment & Implication \\
+\midrule
+Rivalry & High & The five largest insurers compete aggressively on price and customer retention \\
+New entrants & Low & Scale, licensing, and provider networks create high barriers \\
+Substitutes & Medium, rising & Employers are moving away from the three largest PBMs (share down from 63\% to 54\%) \\
+Buyer power & High & Employers and Medicare largely set prices and contract terms \\
+Supplier power & Medium--High & Hospitals and drug manufacturers retain negotiating leverage \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Value Chain}
+The health-care value chain runs from payers (employers and Medicare) through insurers and PBMs to providers and suppliers (hospitals and drug manufacturers). Cigna participates at two points: as an insurer through Cigna Healthcare and as a PBM through Express Scripts. The three largest PBMs together process roughly 80\% of U.S. prescription claims. This dual position gives Cigna earnings from both insurance underwriting and the administration of prescription-drug benefits.
+
+\subsection{Industry Fit with the Macro Outlook}
+Health-care demand holds up in a slowdown, but in an inflationary environment costs can rise faster than premiums or reimbursement. Cigna's mix limits this squeeze: its employer insurance reprices annually, and pharmacy-benefit administration generates fee-based earnings that are less exposed to medical-cost inflation than traditional underwriting. The investment case depends on Cigna managing medical costs, retaining clients, and navigating regulation.
+
+%==========================================================================
+\section{New Investment: The Cigna Group}
+
+\subsection{Company Overview}
+The Cigna Group has two core businesses. Express Scripts, the largest PBM in the United States, negotiates drug prices with manufacturers, administers prescription-drug plans for employers, operates mail-order and specialty pharmacies, and processes pharmacy claims. Cigna Healthcare sells health insurance to employers. Express Scripts handled about 31\% of U.S. prescription claims in 2025, ahead of CVS Caremark (26\%) and Optum Rx (23\%) \citep{dci2026}.
+
+Evernorth, which houses Express Scripts and the specialty pharmacy business, generates about 83\% of segment revenue but a smaller share of profit: in 2025 it contributed \$7.2 billion of adjusted pre-tax income against \$4.2 billion from Cigna Healthcare. Section~\ref{sec:charts} sets out the business and valuation evidence in a set of exhibits.
+
+\subsection{Investment Thesis}
+Cigna offers essential-demand exposure at a low valuation, with room for the multiple to recover if reform fears prove overstated. The thesis rests on four pillars:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Defensive demand.} Health care and prescription medicines remain necessary when consumer confidence and economic growth weaken.
+\item \textbf{Market leadership.} Express Scripts' scale in claims processing, drug-price negotiation, and mail-order and specialty pharmacy is difficult to replicate.
+\item \textbf{Inflation resilience.} Annual repricing of insurance and pharmacy contracts allows Cigna to pass through higher costs, although competition and regulation can limit or delay pass-through. With our model projecting inflation above 4\% into early 2027, this matters.
+\item \textbf{Valuation.} At about 8 times forward earnings, Cigna trades well below its own recent history and far below Walmart's 46 times. The gap is not explained by growth: adjusted for expected earnings growth, Cigna's PEG ratio is about 1.0x against Walmart's 4.6x (Table~\ref{tab:peg}). The low multiple reflects market fears of PBM reform, which our bear case explicitly models.
+\end{enumerate}
+
+\subsection{Why Cigna Rather Than Other Insurers}
+Cigna sold its Medicare Advantage business, the segment where rising utilization has most damaged peers such as UnitedHealth, and trades at a lower multiple (8.2 times versus 14.5 times for UnitedHealth and 12.6 times for Elevance; Figure~\ref{fig:peers}). Its earnings are weighted toward employer insurance and pharmacy services, which fits a stagflationary environment better than government-program exposure does.
+
+\subsection{Catalysts}
+Potential catalysts include continued earnings delivery, stable employer and pharmacy client retention, growth in specialty pharmacy, and a narrowing of the valuation discount as the effects of PBM reform become measurable. Cigna's next earnings report, expected on 4 February 2027, will provide the first read on the reforms that take effect in January.
+
+\subsection{Risks}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Drug-pricing and PBM regulation:} Reforms taking effect in January 2027, or further legislation, could reduce Express Scripts' fees or raise compliance costs.
+\item \textbf{Client retention:} Losing large employer or health-plan clients could materially reduce revenue and earnings.
+\item \textbf{Employment sensitivity:} A recession, as in our deflation scenario, would reduce enrollment in employer-sponsored plans.
+\item \textbf{Medical-cost inflation:} With a medical cost trend near 9\%, costs may rise faster than premiums can be repriced.
+\item \textbf{Persistent discount:} The stock may stay cheap if investors continue to view the PBM model as structurally challenged.
+\end{itemize}
+
+%==========================================================================
+\section{Cigna in Charts}\label{sec:charts}
+The exhibits below summarize the evidence behind our recommendation. Each headline states the finding; the short note beneath it explains why it matters for the investment case. Segment and financial data are from Bloomberg as of 23 November 2026; 2026 and 2027 values are consensus estimates and are shaded or shown lighter in each chart.
+
+\subsection*{The business: pharmacy scale, steady insurance}
+
+\noindent\textbf{Revenue has doubled since 2019, led by pharmacy, but profit is more balanced} (Figure~\ref{fig:segrev}). Segment revenue rose from about \$133 billion in 2019 to \$282 billion in 2025, almost entirely from Evernorth's pharmacy volume. Profit grew more slowly, because much of the new revenue is low-margin, pass-through drug spending: total adjusted pre-tax income rose from \$8.4 billion to \$9.9 billion over the same period. Unlike UnitedHealth, Cigna's profit dollars have not fallen.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/charts/cigna_segment_revenue.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/charts/cigna_segment_pretax_income.png}
+\caption{Adjusted revenue (left) and adjusted pre-tax income (right) by segment, \$ billions, before corporate eliminations. Source: Bloomberg.}
+\label{fig:segrev}
+\end{figure}
+
+\noindent\textbf{Pharmacy margins are compressing while insurance margins recover; Express Scripts is the largest PBM} (Figure~\ref{fig:margins}). Evernorth's adjusted operating margin has fallen from 5.3\% in 2019 to 3.1\% in 2025, and consensus expects 2.7\% by 2027 as PBM fee pressure continues. This compression is the core risk in our bear case. Cigna Healthcare's margin is expected to recover from 8.8\% to 10.8\% after the sale of the Medicare Advantage business to HCSC. Express Scripts' 31\% share of U.S. prescription claims gives it the scale to absorb fee pressure better than smaller rivals.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/charts/cigna_segment_margins.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/charts/pbm_market_share.png}
+\caption{Adjusted operating margin by segment, \% (left; shaded years are estimates) and share of U.S. prescription claims by PBM, 2025 (right). Sources: Bloomberg; Drug Channels Institute, March 2026.}
+\label{fig:margins}
+\end{figure}
+
+\noindent\textbf{Medical costs absorb about 84 cents of each premium dollar; membership is stable} (Figure~\ref{fig:mlr}). The medical loss ratio was 84.4\% in 2025 and medical membership has held at roughly 18 million. A stable, employer-based member base is what makes the insurance segment defensive in a slowdown.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/cigna_mlr_membership.png}
+\caption{Medical loss ratio, \% (left) and total medical membership, millions (right). Source: Bloomberg.}
+\label{fig:mlr}
+\end{figure}
+
+\noindent\textbf{Earnings per share are expected to rise about 46\% from 2025 to 2027} (Figure~\ref{fig:fin}). Consensus expects adjusted EPS to climb from \$22.80 to \$30.67 in 2026 and \$33.29 in 2027. Free cash flow has been \$7--10 billion a year; consensus expects a dip to \$6.7 billion in 2026 before a recovery to \$8.8 billion in 2027, which implies a 2027 free-cash-flow yield of about 12\% at today's price.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/cigna_eps_fcf.png}
+\caption{Adjusted EPS, \$ (left) and free cash flow, \$ billions (right). Source: Bloomberg financial analysis highlights.}
+\label{fig:fin}
+\end{figure}
+
+\noindent\textbf{Cigna trades at a deep discount to its managed-care peers} (Figure~\ref{fig:peers}). At 8.2 times forward earnings, Cigna is priced well below UnitedHealth (14.5 times), Elevance (12.6 times) and Bloomberg's broader comparable average of 11.8 times, and the gap is similar on EV/EBITDA. The discount is not explained by weaker returns: Cigna's return on equity of 16.1\% sits between its two peers, and its dividend yield is 2.3\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/cigna_peer_valuation.png}
+\caption{Cigna against UnitedHealth and Elevance on forward P/E, EV/EBITDA, return on equity and dividend yield. Source: Bloomberg relative valuation screen.}
+\label{fig:peers}
+\end{figure}
+
+\subsection*{The valuation cross-checks}
+
+\noindent\textbf{Wall Street is constructive: 19 buys, 7 holds, no sells; and our base-case value holds up across reasonable assumptions} (Figure~\ref{fig:anrsens}). The consensus price target is \$343.25, 27\% above today's price, and every published target, from \$297 (Nephron) to \$400 (UBS), is above \$270. On the right, our DCF base case stays above \$270 in every combination of long-run operating margin (3.0--4.0\%) and discount rate (7.8--9.0\%). Only a combination of lower margins \emph{and} slower growth, as in our bear case, takes value below today's price.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/charts/cigna_analyst_targets.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/charts/cigna_dcf_sensitivity.png}
+\caption{Left: distribution of analysts' 12-month price targets (25 targets shown). Right: DCF base-case value per share by long-run operating margin (rows) and WACC (columns); the outlined cell is our base case. Sources: Bloomberg analyst recommendations; team DCF.}
+\label{fig:anrsens}
+\end{figure}
+
+%==========================================================================
+\section{Cigna Valuation}
+
+\subsection{Long-Term Intrinsic Value: Discounted Cash Flow}
+We valued Cigna on the cash flow it is expected to generate over the long run, discounted at 8.3\%, Bloomberg's independent estimate of Cigna's cost of capital. We use this estimate in place of our own 7.8\% because Cigna's measured beta is statistically unreliable. Our CAPM build uses a 5.1\% risk-free rate, an adjusted beta of 0.56, a 5.5\% equity risk premium and a 1\% company-specific premium, giving a 9.2\% cost of equity; with a 4.5\% after-tax cost of debt and a 70/30 equity/debt mix, the result is 7.8\%. The raw two-year beta of 0.34 explains only 4\% of the stock's movement ($R^2 = 0.04$), so we prefer Bloomberg's higher and more conservative 8.3\%. At 7.8\%, the base case would rise to \$470 (Figure~\ref{fig:anrsens}, right).
+
+\begin{table}[H]
+\centering
+\caption{Cigna DCF Scenarios (reference price \$270)}
+\begin{tabular}{llrrp{6.0cm}}
+\toprule
+Scenario & Probability & Value & vs. \$270 & Assumption \\
+\midrule
+Stress test & Not weighted & \$121 & $-$55\% & Every risk materializes at once \\
+Bear & 25\% & \$260 & $-$4\% & Drug-pricing reforms cut fees; some client losses \\
+Base & 50\% & \$416 & +54\% & Growth in line with analyst consensus \\
+Bull & 25\% & \$502 & +86\% & Stronger specialty-pharmacy growth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Key DCF Assumptions by Scenario (margins start at 3.4\% and reach target in three years)}
+\begin{tabular}{lccc}
+\toprule
+Assumption & Bear & Base & Bull \\
+\midrule
+Revenue growth, years 1--3 & 3\%, 2\%, 2\% & 5.2\%, 3.9\%, 4.0\% & 6\%, 5\%, 5\% \\
+Terminal growth (year 10+) & 2\% & 3\% & 3\% \\
+Target operating margin & 3.0\% & 3.7\% & 4.0\% \\
+Terminal ROIC & 10\% & 12\% & 15\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The base-case value of \$416 is what we believe Cigna is worth over the long term if reform fears fade. Even the bear case implies only a small loss. Put differently, today's \$270 price is consistent with Cigna's operating margin falling from about 3.4\% to about 2.65\%, a permanent cut of roughly one-fifth. The stress test shows that a policy shock severe enough to trigger every risk at once could halve the stock. We do not weight this outcome, but it frames the downside.
+
+\subsection{6--9 Month Price Target: Earnings Multiple}
+The DCF describes long-term value. Over a six-to-nine-month horizon, the market typically prices stocks as a multiple of next year's earnings, so we set our target on that basis. Analysts expect 2027 earnings of \$33.29 per share.
+
+\begin{table}[H]
+\centering
+\caption{Cigna 6--9 Month Scenario Targets}
+\begin{tabular}{llrrp{5.5cm}}
+\toprule
+Scenario & Probability & Target & vs. \$270 & Assumption \\
+\midrule
+Bear & 25\% & \$240 & $-$11\% & Reform cuts earnings 10\%; multiple stays at today's 8x \\
+Base & 50\% & \$333 & +23\% & 10x, the middle of Cigna's two-year range \\
+Bull & 25\% & \$366 & +36\% & Multiple returns to 11x, the top of its range \\
+\midrule
+\textbf{Weighted target} & & \textbf{\$318} & \textbf{+18\%} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our \$318 target is deliberately conservative. It sits within the range implied by Cigna's own two-year P/E history (8--11 times), below the Street's consensus target of \$343.25 (range \$297--\$400 across 19 buy and 7 hold ratings, with no sells), and well below our long-term DCF values (Figure~\ref{fig:field}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/cigna_football_field.png}
+\caption{Cigna valuation football field. Bars show the range from each method; dots mark the central value (Monte Carlo median, DCF base case, analyst average, and our weighted target). Analyst range from Bloomberg: low \$297 (Nephron), high \$400 (UBS).}
+\label{fig:field}
+\end{figure}
+
+\subsection{Monte Carlo Analysis}
+To capture the full range of outcomes rather than three discrete scenarios, we ran 20,000 Monte Carlo simulations in which the key valuation drivers are shocked jointly (linked shocks), so that adverse outcomes tend to occur together, as they would in practice.
+
+\begin{table}[H]
+\centering
+\caption{Cigna Monte Carlo Distribution}
+\begin{tabular}{lr}
+\toprule
+Statistic & Simulated Value \\
+\midrule
+Number of runs & 20,000 \\
+Reference price & \$270 \\
+5th percentile & \$158 \\
+Median & \$342 \\
+95th percentile & \$603 \\
+Probability of ending above reference price & 71\% \\
+Probability of a loss of 20\% or more & About 15\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The distribution shows that the upside outweighs the downside, but the left tail is significant: roughly one run in seven produces a loss of 20\% or more. The results depend on the assumed distributions and correlations and illustrate risk rather than predict performance. In our view this profile argues for a measured position size and active monitoring rather than for avoiding the trade.
+
+%==========================================================================
+\section{Walmart: Sell to Fund the Trade}
+
+\subsection{Why Sell Walmart}
+Our decision to exit Walmart Inc.\ (WMT) is driven by valuation discipline rather than any deterioration in business quality. Under our baseline macroeconomic outlook of stagflation---characterized by persistent price inflation alongside sluggish real economic growth and elevated benchmark yields---portfolios require both operational resilience and a margin of safety in valuation. While Walmart remains an exceptional retail operator, its equity valuation already prices in near-flawless execution, leaving limited upside relative to downside multiple-compression risk.
+
+Specifically, four analytical findings support rotating out of the position:
+\begin{itemize}
+    \item \textbf{Growth-Stock Multiples on Retail Margins:} Following a strong rally to the \$127.10--\$133.13 range (exceeding \$1.01 trillion in market capitalization), Walmart trades at 44.9x trailing adjusted earnings (44.1x--46.1x forward P/E), 4.62x PEG, and 22.8x EV/EBITDA. Paying mega-cap technology multiples for a mature mass merchant generating a 4.2\% operating margin and 4.3\%--5.5\% projected top-line growth leaves minimal buffer if interest rates remain elevated.
+    \item \textbf{Capital Expenditure Drag on Near-Term Cash Yield:} Management has stepped up capital spending by 74\% since FY23---from \$16.86 billion to \$29.41 billion on a trailing twelve-month (LTM) basis, with \$29.10 billion projected in FY27E---to fund supply-chain automation and omnichannel fulfillment. While strategically sound, this investment cycle holds LTM Free Cash Flow at \$13.51 billion (\$13.64 billion in FY27E), resulting in a 75.0x Price-to-FCF multiple (\(\approx 1.3\%\) FCF yield) and a 0.78\% dividend yield, both well below the 5.11\% U.S.\ risk-free rate.
+    \item \textbf{Crowded Consensus with Narrow Remaining Upside:} Wall Street positioning is heavily one-sided, with 90.6\% Buy ratings on Bloomberg ANR (48 Buys, 4 Holds, 1 Sell; consensus score 4.74) and 85.7\% Buy/Overweight ratings across broader tracking platforms. Despite this enthusiasm, average 12-month price targets (\$133.04 on Bloomberg; \$138.47--\$139.15 post-earnings) imply only 4.0\%--4.7\% remaining upside, meaning incremental buyer support is largely exhausted.
+    \item \textbf{Asymmetric Risk-Reward Profile:} In a stagflationary rate environment, high-multiple equities face disproportionate valuation compression risk. Reallocating capital out of Walmart allows us to lock in gains and redeploy into a higher-yielding, undervalued healthcare compounder without sacrificing defensive sector exposure.
+\end{itemize}
+
+\subsection{Walmart Valuation}
+To evaluate whether Walmart's current share price can be justified by underlying cash generation, we constructed a five-year unlevered Discounted Cash Flow (DCF) model anchored to Bloomberg consensus estimates for FY27E--FY28E and projected through FY31E across three macroeconomic regimes: \textbf{Bull (Inflation)}, \textbf{Base (Stagflation)}, and \textbf{Bear (Recession)}. Cash flows were discounted at Bloomberg's 10.55\% Weighted Average Cost of Capital (WACC)---derived from a 5.11\% U.S.\ risk-free rate, a 9.15\% implied equity risk premium, and Walmart's 0.653 two-year adjusted beta---with \(\pm 75\) bps adjustments in the bull and bear cases. Terminal value was estimated using an equal 50/50 blend of the Gordon Growth perpetuity method and an Exit EV/EBITDA multiple. The model was built at the \$127.10 spot price prevailing before Walmart's latest earnings report; elsewhere in this report we use the post-earnings reference price of \$133.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Walmart Inc.\ (WMT) Five-Year DCF Scenario Summary (Spot: \$127.10)}
+\label{tab:wmt_dcf}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r @{}}
+\toprule
+\textbf{Scenario} & \textbf{WACC} & \textbf{Gordon (\$)} & \textbf{Exit Mult.\ (\$)} & \textbf{Blended (Vs.\ Spot)} \\
+\midrule
+Bull (Inflation)            & 9.80\%           & \$57.75          & \$124.08         & \$90.91 (\(-28.5\%\)) \\
+\textbf{Base (Stagflation)} & \textbf{10.55\%} & \textbf{\$31.54} & \textbf{\$84.62} & \textbf{\$58.08 (\(-54.3\%\))} \\
+Bear (Recession)            & 11.30\%          & \$15.33          & \$51.82          & \$33.57 (\(-73.6\%\)) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+As shown in Table~\ref{tab:wmt_dcf}, Walmart trades substantially above intrinsic value across every macroeconomic regime. Under our stagflation baseline, the blended DCF fair value is \$58.08 per share (\(-54.3\%\) below the \$127.10 modeling baseline, and \(-56.4\%\) below post-earnings trading levels near \$133.13). Even in a reflationary bull case featuring faster nominal top-line growth and a 21.0x exit EBITDA multiple, blended fair value reaches \$90.91 (\(-28.5\%\)). A reverse-DCF sensitivity check confirms that justifying a \$127+ share price under Gordon Growth requires the market to simultaneously assume a WACC below 6.0\% and perpetual terminal growth above 3.5\%. Walmart's discount rate is higher than the 8.3\% we apply to Cigna, but the conclusion does not depend on that difference: the reverse DCF shows that even Cigna's discount rate would leave Walmart's Gordon Growth value below the share price.
+
+To complement our deterministic DCF with forward price-distribution risk, we also executed three separate one-year Geometric Brownian Motion (GBM) Monte Carlo simulations (20,000 antithetic paths over 252 trading days each) parameterized with CAPM drift (\(R_f + \beta_i \times \text{ERP} - \text{Dividend Yield}\)) and Bloomberg's 30-day realized volatility of 17.57\%.
+
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Walmart Inc.\ (WMT) One-Year Monte Carlo Simulation Summary}
+\label{tab:wmt_mc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r c r r @{}}
+\toprule
+\textbf{Beta Horizon} & \textbf{Adj.\ \(\beta\)} & \textbf{Mean (\$)} & \textbf{5th--95th Pct.\ (\$)} & \textbf{95\% VaR} & \textbf{P(\(>\)Target)} \\
+\midrule
+1Y Weekly & 0.382 & \$137.45 & \$101.14--\$181.09 & 20.4\% & 53.7\% \\
+2Y Weekly & 0.653 & \$140.94 & \$103.60--\$185.78 & 18.5\% & 59.6\% \\
+5Y Weekly & 0.713 & \$141.70 & \$104.05--\$187.01 & 18.1\% & 60.5\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+As summarized in Table~\ref{tab:wmt_mc}, while Walmart's low realized volatility produces a well-behaved return distribution---with 63.9\% to 69.8\% probability of finishing above spot and a 95\% Value-at-Risk (VaR) of 18.1\%--20.4\%---simulated mean outcomes (\$137.45--\$141.70) sit close to existing Wall Street targets rather than signaling meaningful re-rating potential. Because the simulation's drift is set to the CAPM required return, these means reflect what investors require rather than what Walmart is worth; we therefore use the simulation to measure risk and rely on the DCF for value.
+
+\subsection{Walmart versus Cigna}
+Evaluating Walmart alongside our proposed replacement candidate, The Cigna Group (CI), highlights the valuation asymmetry motivating the rotation. Both businesses provide defensive, non-discretionary consumer exposure---household staples in Walmart's case and essential healthcare services in Cigna's---yet the market prices their cash flows at opposite extremes.
+
+\begin{table}[H]
+\centering
+\caption{Growth-Adjusted Valuation: Price/Earnings-to-Growth (PEG) Ratio}
+\label{tab:peg}
+\begin{tabular}{lccc}
+\toprule
+ & Walmart & Dollar General & Cigna \\
+\midrule
+Forward P/E & 46.1x & 16.9x & 8.2x \\
+PEG ratio (P/E $\div$ expected EPS growth) & 4.6x & 1.9x & $\sim$1.0x \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Walmart and Dollar General PEG from Bloomberg. Cigna PEG is forward P/E divided by consensus 2027 EPS growth of 8.5\% (\$30.67 to \$33.29).}
+\end{table}
+
+Rotating capital from Walmart into Cigna improves portfolio valuation metrics across every dimension:
+\begin{itemize}
+    \item \textbf{Cheaper Even After Adjusting for Growth:} The two companies operate in different sectors, so a raw P/E comparison could reflect different growth prospects. The PEG ratio, which divides the P/E by expected earnings growth, removes that objection (Table~\ref{tab:peg}). Walmart costs about 4.6 times its expected growth rate; Cigna costs about 1.0 times. For each percentage point of expected earnings growth, investors pay more than four times as much for Walmart as for Cigna. Dollar General, which we continue to hold, sits in between at 1.9x.
+    \item \textbf{Substantial Multiple Compression in Our Favor:} Exiting Walmart at 44.1x--46.1x forward earnings to enter Cigna at 8.1x--8.4x reduces our forward earnings multiple by more than 80\%, while cutting EV/EBITDA by two-thirds (from \(\approx 23\text{x}\) to 7.5x).
+    \item \textbf{Nearly Ninefold Increase in Free Cash Flow Yield:} Walmart requires over \$1.0 trillion in equity market value to generate \$13.51 billion in LTM Free Cash Flow (a 1.3\% yield). Cigna generates \$8.27 billion in LTM Free Cash Flow---roughly 61\% of Walmart's total cash generation---on a \$71.7 billion market cap, delivering an 11.5\% FCF yield that sits over 600 bps above the U.S.\ risk-free rate.
+    \item \textbf{Superior Upside Margin of Safety:} Whereas Walmart trades above even our bull-case DCF, Cigna's \$318 six-to-nine-month target (+18\% upside) sits comfortably below both Street consensus (\$343--\$344) and Cigna's long-term DCF range, providing downside protection that Walmart lacks at current multiples.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/charts/wmt_vs_ci_valuation.png}
+\caption{Walmart vs.\ Cigna valuation at reference prices of \$133 (WMT) and \$270 (CI). Source: Bloomberg; team valuation.}
+\label{fig:rel}
+\end{figure}
+
+\subsection{What We Give Up}
+Selling Walmart has costs. In exiting the position, the portfolio gives up three meaningful attributes:
+\begin{itemize}
+    \item \textbf{Best-in-Class Retail Scale and Capital Efficiency:} Walmart is an unmatched operational compounder, generating \$735.8 billion in LTM revenue, turning inventory at 9.2x per year, and earning a 14.66\% Return on Invested Capital (ROIC) against its 10.55\% WACC---creating +\$7.53 billion in positive Economic Value Added (+4.11\% EVA spread). In a protracted stagflationary squeeze, Walmart's grocery dominance and appeal to middle- and upper-income trade-down shoppers provide natural revenue resilience.
+    \item \textbf{Low-Volatility Portfolio Stabilizer:} With a two-year adjusted beta of 0.653 and 30-day realized volatility of just 17.57\% (roughly half that of Dollar General), Walmart historically dampens portfolio drawdowns during broader equity market sell-offs.
+    \item \textbf{Institutional Momentum and FY28 Cash Flow Inflection:} Strong Wall Street sponsorship, high-margin digital advertising and marketplace growth, and an anticipated moderation in capital expenditures in FY28E (lifting consensus FCF from \$13.64 billion to \$17.01 billion) could allow the stock to sustain a premium multiple longer than our DCF model implies.
+\end{itemize}
+
+%==========================================================================
+\section{Dollar General: Hold}
+
+\subsection{Why We Hold}
+We recommend maintaining our existing position in Dollar General Corporation (DG) as a measured, value-oriented retail holding. Unlike Walmart, Dollar General is not priced for perfection; instead, the stock trades at an approximate 60\% forward P/E discount to Walmart while actively recovering from its FY25 earnings trough.
+
+Our Hold stance reflects an assessment of three supporting drivers and three countervailing risks:
+\begin{itemize}
+    \item \textbf{Tangible Earnings and Margin Recovery:} After Adjusted EPS compressed from \$10.68 in FY23 to \$5.11 in FY25, Dollar General has executed a steady operational rebound. LTM gross margin expanded 160 bps off its trough to 31.2\%, lifting LTM Adjusted EPS by 43.0\% year-over-year to \$7.72, with consensus forecasting \$7.96 in FY27E (+15.6\% over FY26) and \$8.38 in FY28E.
+    \item \textbf{Disciplined Capital Spending and Strong Cash Conversion:} Management reduced annual CapEx from \$1.70 billion in FY24 to \$1.24 billion in FY26 (\$1.31 billion LTM), driving Free Cash Flow up to \$2.39 billion in FY26 and \$2.01 billion LTM. At 17.4x trailing P/E (16.9x forward P/E), 1.94x PEG, and 14.8x Price-to-FCF (\(\approx 6.8\%\) FCF yield), alongside a well-covered 1.75\% dividend yield (2.9x cash coverage), the stock offers substantial valuation support.
+    \item \textbf{Stagflation Headwinds and Balance Sheet Leverage:} Restraining us from a Buy rating is Dollar General's acute exposure to financially stretched lower-income households. Consumables represent 82.2\% of FY26 revenue (\$35.1 billion of \$42.7 billion), while higher-margin discretionary categories---Home Products (\(-1.73\%\) 3-year CAGR) and Apparel (\(-1.27\%\))---continue to contract. Furthermore, lease-adjusted total debt of \$15.77 billion (184.7\% Debt/Equity; 50.8\% Debt/Assets) leaves a thin +1.09\% EVA spread (8.11\% ROIC vs.\ 7.01\% Bloomberg WACC). This mixed risk-reward is echoed by Wall Street consensus, where 51.5\% of analysts rate the stock a Hold (14 Buys, 17 Holds, 2 Sells; consensus target \$144.20, implying +7.0\% upside).
+\end{itemize}
+
+\subsection{Dollar General Valuation}
+Applying the identical five-year unlevered DCF framework to Dollar General yields a starkly different valuation picture from Walmart. Using Bloomberg's reported 7.01\% WACC (reflecting a 64.0\% equity weight at 8.4\% cost of equity and a 36.0\% debt weight at 4.5\% after-tax cost), Dollar General's Base Case (Stagflation) intrinsic value aligns closely with its \$134.66 spot price. Note that exit multiples (8.5x--13.0x) are calibrated to consensus pre-ASC 842 rent-expensed EBITDA margins (7.2\%--9.5\%) to maintain accounting consistency with FY27E--FY28E estimates.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Dollar General Corp.\ (DG) Five-Year DCF Scenario Summary (Spot: \$134.66)}
+\label{tab:dg_dcf}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r @{}}
+\toprule
+\textbf{Scenario} & \textbf{WACC} & \textbf{Gordon (\$)} & \textbf{Exit Mult.\ (\$)} & \textbf{Blended (Vs.\ Spot)} \\
+\midrule
+Bull (Inflation)            & 6.26\%          & \$329.51          & \$210.11          & \$269.81 (\(+100.4\%\)) \\
+\textbf{Base (Stagflation)} & \textbf{7.01\%} & \textbf{\$131.61} & \textbf{\$123.02} & \textbf{\$127.31 (\(-5.5\%\))} \\
+Bear (Recession)            & 7.76\%          & \$42.57           & \$53.09           & \$47.83 (\(-64.5\%\)) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Two critical analytical takeaways emerge from Dollar General's DCF outputs:
+\begin{enumerate}
+    \item \textbf{Fairly Valued Under Baseline Stagflation:} Under Bloomberg's 7.01\% WACC, the Gordon Growth value of \$131.61 (\(-2.3\%\) vs.\ spot) and blended value of \$127.31 (\(-5.5\%\)) confirm that the market is pricing Dollar General near intrinsic value, with substantial upside convexity (\$269.81 blended) if discretionary spending and margins normalize in a reflationary expansion.
+    \item \textbf{Sensitivity to Rising Beta and WACC:} Bloomberg's 7.01\% WACC relies on Dollar General's two-year weekly adjusted beta of 0.366 (\(R^2 = 0.000\), \(p = 0.844\)), which was depressed by idiosyncratic operational swings during 2024--2025. Over the most recent one-year window, Dollar General's adjusted beta rose sharply to 0.913 (\(p = 0.065\)). Repricing the Base Case DCF at a 1Y-beta implied WACC of 10.23\% reduces Gordon Growth fair value to \$49.28 per share, underscoring why leverage and discount-rate sensitivity cap our conviction at a Hold.
+\end{enumerate}
+
+Our one-year Monte Carlo simulations (20,000 paths, 35.94\% 30-day realized volatility) reinforce this high-dispersion profile. Because Dollar General's volatility is roughly double Walmart's, lognormal variance drag (\(-\tfrac{1}{2}\sigma^2 = -6.46\%\) annually) pulls median simulated prices close to spot even when arithmetic means appear attractive.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Dollar General Corp.\ (DG) One-Year Monte Carlo Simulation Summary}
+\label{tab:dg_mc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r c r r @{}}
+\toprule
+\textbf{Beta Horizon} & \textbf{Adj.\ \(\beta\)} & \textbf{Mean (\$)} & \textbf{5th--95th Pct.\ (\$)} & \textbf{95\% VaR} & \textbf{P(\(>\)Target)} \\
+\midrule
+1Y Weekly & 0.913 & \$151.28 & \$78.69--\$255.97 & 41.6\% & 48.2\% \\
+2Y Weekly & 0.366 & \$143.92 & \$74.79--\$243.66 & 44.5\% & 42.8\% \\
+5Y Weekly & 0.565 & \$146.41 & \$76.62--\$246.64 & 43.1\% & 44.7\% \\
+\bottomrule
+\end{tabular*}
+
+\vspace{2pt}
+{\footnotesize P(\(>\)Target): probability of finishing above the \$144.20 consensus price target.}
+\end{table}
+
+Across all three beta specifications, Dollar General exhibits a roughly even probability of finishing above spot (50.3\%--55.9\%) and a 42.8\%--48.2\% probability of clearing its \$144.20 consensus target, paired with a 95\% VaR of 41.6\%--44.5\% (and 50.06\% pre-earnings implied volatility). Holding our existing allocation allows us to participate in the ongoing EPS and free-cash-flow recovery while avoiding additional tail-risk concentration.
+
+%==========================================================================
+\section{Final Recommendation}
+We recommend buying The Cigna Group, selling Walmart to fund the purchase, and holding Dollar General. Our updated forecasting models reinforce a stagflationary outlook: slowing but positive growth and inflation that stays near 4\% into early 2027. Quality and defensive health care are favored in that environment and in our deflation scenario. Cigna combines essential demand, a leading PBM platform, annual repricing, and an 8 times earnings multiple, with an 18\% target upside to \$318 and a long-term DCF value well above today's price. Walmart is a high-quality company, but at 46 times earnings and a PEG ratio of 4.6x, more than four times Cigna's, it offers little upside and a large gap to intrinsic value.
+
+\begin{table}[H]
+\centering
+\caption{Final Portfolio Recommendation}
+\begin{tabular}{llp{8.0cm}}
+\toprule
+Company & Action & Summary \\
+\midrule
+The Cigna Group (CI) & Buy & Quality health care at about 8x earnings; \$318 target (+18\%) \\
+Walmart (WMT) & Sell & 46x earnings (PEG 4.6x) and limited upside; funds the Cigna purchase \\
+Dollar General (DG) & Hold & Defensive staple for a squeezed consumer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Monitoring Plan}
+The trade carries real risk. We will track the following and revisit the position if the thesis weakens:
+\begin{itemize}[leftmargin=*]
+\item \textbf{PBM reform:} the effect of the January 2027 drug-pricing rules on Express Scripts' fees, first visible in Cigna's 4 February 2027 earnings report.
+\item \textbf{Client retention and medical-cost trend:} large client wins or losses, and whether premium repricing keeps pace with a cost trend near 9\%.
+\item \textbf{Macroeconomic regime:} monthly ISM and CPI releases against our forecast paths. A sustained ISM rebound alongside high inflation would shift weight toward the inflationary-expansion scenario. A sharp fall in energy prices and ISM below 50 would shift it toward deflation.
+\item \textbf{Federal Reserve policy:} the December 2026 decision and subsequent guidance on rates.
+\end{itemize}
+
+%==========================================================================
+\section{Conclusion}
+Our recommendation follows a top-down process that links macroeconomic forecasts to industry positioning, company fundamentals, and valuation. Re-estimated on the latest data, our growth and inflation models point more firmly toward stagflation than they did at the time of our presentation. Cigna's insurance and pharmacy-benefit businesses provide essential-demand exposure and annual repricing, and its low valuation offers a meaningful re-rating opportunity. Selling Walmart reflects the opportunity cost of holding a richly valued company with limited upside, not a negative view of its business. Holding Dollar General preserves defensive consumer exposure.
+
+The investment case ultimately depends on Cigna retaining clients, controlling medical costs, and navigating pharmacy-benefit reform. Our \$318 target and Monte Carlo distribution describe an attractive but uncertain risk--return profile. We view the rotation as a deliberate valuation and macroeconomic allocation decision, subject to ongoing review as economic data and company results arrive.
+
+%==========================================================================
+\appendix
+\section{Data Sources}
+\label{app:data}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{4.2cm}p{2.8cm}p{1.7cm}p{4.2cm}}
+\toprule
+Series & Identifier & Frequency & Source \\
+\midrule
+ISM Manufacturing New Orders & -- & Monthly & Institute for Supply Management (via Bloomberg) \\
+10Y--2Y Treasury spread & T10Y2Y & Daily & FRED, Federal Reserve Bank of St.\ Louis \\
+Initial jobless claims & ICSA & Weekly & FRED \\
+S\&P 500 close & SPX & Daily & S\&P Dow Jones Indices \\
+Chicago Fed NFCI & NFCI & Weekly & FRED \\
+Building permits & PERMIT & Monthly & FRED \\
+CPI-U, seasonally adjusted & CPIAUCSL & Monthly & FRED (BLS) \\
+PPI, unprocessed goods & WPSID62 & Monthly & FRED (BLS) \\
+WTI crude oil & DCOILWTICO & Daily & FRED (EIA) \\
+5Y and 10Y breakeven inflation & T5YIE, T10YIE & Daily & FRED \\
+Average hourly earnings & CES0500000003 & Monthly & FRED (BLS) \\
+Global Supply Chain Pressure Index & GSCPI & Monthly & Federal Reserve Bank of New York \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent Copper prices, Zillow observed rents, and New York Fed household inflation expectations were also collected. Copper was excluded from the growth model because of its near-zero correlation with ISM. Rents and household expectations were excluded from the inflation model because their short histories (beginning in 2015 and 2013) would have cut the usable sample roughly in half.
+
+\section{Model Specifications}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{3.2cm}p{5.4cm}p{5.4cm}}
+\toprule
+ & Growth: BVAR & Inflation: LassoCV \\
+\midrule
+Target & ISM New Orders (level) & Cumulative CPI log change over $h$ months \\
+Variables & 6 (ISM, T10Y2Y, NFCI in levels; claims, S\&P 500, permits in logs) & 7 (CPI, PPI, oil, AHE as monthly log changes; breakevens, GSCPI in levels) \\
+Structure & VAR with 12 lags (selected from 3, 6, 12) & HAR features: 1-month, 3-month avg., 12-month avg.\ lags (21 candidates) \\
+Regularization & Minnesota, sum-of-coefficients, and single-unit-root priors; hyperparameters by marginal likelihood \citep{glp2015} & L1 (Lasso) penalty; strength by 3-fold time-series cross-validation \\
+COVID-19 treatment & Volatility scaling, Feb--Dec 2020 \citep{lenzaprimiceri2020} & Down-weighted observations, Mar--Nov 2020 \\
+Evaluation & 24-month hold-out (Nov 2024 -- Oct 2026) vs.\ random walk and historical mean & Rolling backtest over the last 12 forecast dates, horizons 1--12, vs.\ naive and HAR regression \\
+Forecast horizon & 9 months (Nov 2026 -- Jul 2027) & 12 months (Nov 2026 -- Oct 2027) \\
+Uncertainty bands & Posterior predictive quantiles (3,000 draws) & Normal bands scaled by out-of-sample RMSE \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Updated Median Forecasts}
+\begin{tabular}{lcc}
+\toprule
+Month & ISM New Orders & CPI inflation, y/y \\
+\midrule
+November 2026 & 54.3 & 4.19\% \\
+December 2026 & 53.6 & 4.21\% \\
+January 2027 & 53.1 & 4.35\% \\
+February 2027 & 52.7 & 4.36\% \\
+March 2027 & 52.4 & 3.78\% \\
+April 2027 & 52.3 & 3.43\% \\
+May 2027 & 52.1 & 3.24\% \\
+June 2027 & 51.9 & 3.97\% \\
+July 2027 & 51.7 & 4.20\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==========================================================================
+\begin{thebibliography}{9}
+\bibitem[Consumer Staples Team(2026a)]{cignapres}
+Consumer Staples Team. \textit{A Case for Cigna: Buy The Cigna Group (CI), Sell Walmart (WMT)}. FIN 419/589 Real Client Managed Portfolio presentation, November 2026.
+
+\bibitem[Consumer Staples Team(2026b)]{apmrepo}
+Consumer Staples Team. \textit{APM forecasting repository: BVAR growth and LassoCV inflation models}. Re-estimated December 2026 on data through October 2026.
+
+\bibitem[Drug Channels Institute(2026)]{dci2026}
+Drug Channels Institute. \textit{The Largest Pharmacy Benefit Managers: Market Share of Prescription Claims}. March 2026.
+
+\bibitem[Giannone et~al.(2015)]{glp2015}
+Giannone, D., Lenza, M., and Primiceri, G. E. ``Prior Selection for Vector Autoregressions.'' \textit{Review of Economics and Statistics}, 97(2), 436--451, 2015.
+
+\bibitem[Lenza and Primiceri(2022)]{lenzaprimiceri2020}
+Lenza, M., and Primiceri, G. E. ``How to Estimate a Vector Autoregression after March 2020.'' \textit{Journal of Applied Econometrics}, 37(4), 688--699, 2022.
+\end{thebibliography}
+
+\end{document}

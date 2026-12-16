@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cigna case charts</title>
+<meta name="claude:search" content="Interactive chart pack for an equity recommendation to buy The Cigna Group and sell Walmart. Hover the charts to read growth and inflation forecasts with uncertainty bands, Cigna's segment revenue, profit, margins, medical loss ratio and membership, and a valuation football field. Navy and orange report-style charts, like an equity research exhibit book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1b1f24;--muted:#5d6670;--grid:#e3e6ea;--panel:#f3f5f8;--a:#13294B;--b:#E84A27;--band:#13294B;--bandink:#ffffff;--bandmuted:#c3cbd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10151d;--ink:#e8ebf0;--muted:#9aa3ad;--grid:#2a313b;--panel:#171e28;--a:#5B8FE0;--b:#F2643F;--band:#0b1626;--bandink:#f3f5f8;--bandmuted:#9fb0c8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10151d;--ink:#e8ebf0;--muted:#9aa3ad;--grid:#2a313b;--panel:#171e28;--a:#5B8FE0;--b:#F2643F;--band:#0b1626;--bandink:#f3f5f8;--bandmuted:#9fb0c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:4px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+header .lede{color:var(--bandmuted);max-width:62ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin-top:28px;border-top:1px solid color-mix(in srgb,var(--bandink) 25%,transparent)}
+.fig{padding:16px 20px 4px 0}
+.fig b{display:block;font:600 clamp(28px,3.4vw,40px)/1.05 "Source Serif 4",Georgia,serif;color:var(--bandink)}
+.fig b em{font-style:normal;color:var(--b)}
+.fig span{color:var(--bandmuted);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:15px}
+nav a{color:var(--bandink);text-decoration-color:var(--b);text-underline-offset:4px}
+section+section{border-top:1px solid var(--grid)}
+.intro{color:var(--muted);max-width:70ch;margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px 36px}
+.card{display:flex;flex-direction:column}
+.card .note{color:var(--muted);font-size:14px;margin-bottom:10px;max-width:70ch}
+.card .src{color:var(--muted);font-size:13px;margin-top:6px}
+.chart{width:100%;height:340px;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.tall{height:430px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px}
+.minis .chart{height:230px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}
+footer{color:var(--muted);font-size:14px}
+footer p+p{margin-top:8px}
+body.png header,body.png nav,body.png footer,body.png .intro,body.png h2,body.png .card>h3,body.png .card>.note,body.png .card>.src{display:none}
+body.png section{border:0;padding:0}
+body.png .band{padding:8px 16px}
+body.png .wrap{max-width:none}
+body.png .card{display:none}
+body.png .card.on{display:flex;position:fixed;top:8px;left:16px;right:16px;margin:0!important}
+body.png .grid2{display:block}
+body.png .chart{height:calc(100vh - 24px);font-size:15px}
+body.png .minis .chart,body.png .pair .chart{height:calc(100vh - 24px)}
+body.png .minis{grid-template-columns:repeat(4,1fr)}
+body.png .pair{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Growth is slowing while inflation sticks: rotate into quality health care</h1>
+  <p class="lede">Chart pack for our recommendation to buy The Cigna Group (CI) and sell Walmart (WMT). Forecasts are re-estimated on data through October 2026. Hover any chart for exact values.</p>
+  <div class="figs">
+   <div class="fig"><b>55.5 → <em>52.3</em></b><span>ISM New Orders, Oct 2026 actual → Apr 2027 forecast</span></div>
+   <div class="fig"><b>3.95% → <em>4.4%</em></b><span>CPI inflation, Oct 2026 actual → Feb 2027 forecast</span></div>
+   <div class="fig"><b><em>$318</em> · +18%</b><span>Cigna 6–9 month target vs. $270 reference price</span></div>
+  </div>
+  <nav><a href="#outlook">Economic outlook</a><a href="#business">Cigna's business</a><a href="#valuation">Valuation</a></nav>
+ </div>
+</header>
+
+<section class="band" id="outlook"><div class="wrap">
+ <h2>Our models point to stagflation</h2>
+ <p class="intro">A Bayesian VAR forecasts growth and a LassoCV model forecasts inflation. The shaded bands are the 68% and 90% forecast intervals; they widen with the horizon.</p>
+ <div class="grid2">
+  <div class="card" data-id="ism"><h3>New orders stay above 50 but lose momentum</h3>
+   <p class="note">ISM manufacturing New Orders index. Above 50 means expansion. The November reading was released after the model's estimation sample ended.</p>
+   <div class="chart tall" id="c-ism"></div><p class="src">Source: ISM; team BVAR (12 lags), data through Oct 2026.</p></div>
+  <div class="card" data-id="cpi"><h3>Inflation holds above 4% into early 2027</h3>
+   <p class="note">CPI-U, % change from a year earlier. The dip in spring 2027 is a base effect from large price increases in spring 2026.</p>
+   <div class="chart tall" id="c-cpi"></div><p class="src">Source: BLS; team LassoCV model, data through Oct 2026.</p></div>
+ </div>
+ <div class="card" data-id="rev" style="margin-top:32px"><h3>Since our presentation, inflation was revised up and growth slightly down</h3>
+  <p class="note">Median forecasts from the presentation run (data through Aug 2026) and the updated run (data through Oct 2026).</p>
+  <div class="pair"><div class="chart" id="c-revi"></div><div class="chart" id="c-revc"></div></div>
+  <p class="src">Source: team models.</p></div>
+</div></section>
+
+<section class="band" id="business"><div class="wrap">
+ <h2>Cigna's business: pharmacy scale, steady insurance</h2>
+ <p class="intro">Evernorth (Express Scripts) is about 83% of segment revenue and the larger profit pool, but its margin has roughly halved since 2019. Cigna Healthcare's margin is expected to recover. Shaded years are Bloomberg consensus estimates.</p>
+ <div class="grid2">
+  <div class="card" data-id="segrev"><h3>Revenue has doubled since 2019, led by pharmacy</h3>
+   <p class="note">Adjusted revenue by segment, $ billions, before corporate eliminations.</p>
+   <div class="chart" id="c-segrev"></div><p class="src">Source: Bloomberg, CI US Equity segment data (23 Nov 2026).</p></div>
+  <div class="card" data-id="segpti"><h3>Profit is more balanced than revenue</h3>
+   <p class="note">Adjusted pre-tax income by segment, $ billions.</p>
+   <div class="chart" id="c-segpti"></div><p class="src">Source: Bloomberg, CI US Equity segment data.</p></div>
+  <div class="card" data-id="margin"><h3>Pharmacy margins are compressing; insurance margins recover</h3>
+   <p class="note">Adjusted operating margin by segment, %. PBM fee pressure is the core risk in our bear case.</p>
+   <div class="chart" id="c-margin"></div><p class="src">Source: Bloomberg, CI US Equity segment data.</p></div>
+  <div class="card" data-id="share"><h3>Express Scripts is the largest PBM</h3>
+   <p class="note">Share of U.S. prescription claims, 2025.</p>
+   <div class="chart" id="c-share"></div><p class="src">Source: Drug Channels Institute, March 2026.</p></div>
+ </div>
+ <div class="card" data-id="mlr" style="margin-top:32px"><h3>Medical costs absorb about 84 cents of each premium dollar; membership is stable</h3>
+  <p class="note">Medical loss ratio (%) and total medical membership (millions).</p>
+  <div class="pair"><div class="chart" id="c-mlr"></div><div class="chart" id="c-mem"></div></div>
+  <p class="src">Source: Bloomberg, CI US Equity segment data.</p></div>
+ <div class="card" data-id="fin" style="margin-top:32px"><h3>Earnings per share are expected to rise about 46% from 2025 to 2027</h3>
+  <p class="note">Adjusted EPS ($) and free cash flow ($ billions). 2026–27 are Bloomberg consensus estimates.</p>
+  <div class="pair"><div class="chart" id="c-eps"></div><div class="chart" id="c-fcf"></div></div>
+  <p class="src">Source: Bloomberg, financial analysis highlights (23 Nov 2026).</p></div>
+ <div class="card" data-id="peers" style="margin-top:32px"><h3>Cigna trades at a deep discount to its managed-care peers</h3>
+  <p class="note">Cigna against UnitedHealth and Elevance, Bloomberg Intelligence peer set.</p>
+  <div class="minis"><div class="chart" id="c-peer0"></div><div class="chart" id="c-peer1"></div><div class="chart" id="c-peer2"></div><div class="chart" id="c-peer3"></div></div>
+  <p class="src">Source: Bloomberg relative valuation screen (23 Nov 2026).</p></div>
+</div></section>
+
+<section class="band" id="valuation"><div class="wrap">
+ <h2>Valuation: our target is conservative against every method</h2>
+ <p class="intro">Today's reference price is $270. Our $318 target sits inside Cigna's own P/E history and below the Street's average target.</p>
+ <div class="card" data-id="field"><h3>Valuation football field</h3>
+  <p class="note">Ranges from each method; dots mark the central value.</p>
+  <div class="chart" id="c-field" style="height:360px"></div>
+  <p class="src">Source: team valuation (Nov 2026); analyst targets from Bloomberg (low $297 Nephron, high $400 UBS).</p></div>
+ <div class="grid2" style="margin-top:32px">
+  <div class="card" data-id="anr"><h3>Wall Street is constructive: 19 buys, 7 holds, no sells</h3>
+   <p class="note">Distribution of analysts' 12-month price targets. Every target shown is above today's price.</p>
+   <div class="chart" id="c-anr"></div><p class="src">Source: Bloomberg analyst recommendations (23 Nov 2026), 25 targets shown.</p></div>
+  <div class="card" data-id="sens"><h3>Base-case value stays above $270 across reasonable assumptions</h3>
+   <p class="note">DCF base-case value per share by long-run operating margin and discount rate.</p>
+   <div class="chart" id="c-sens"></div><p class="src">Source: team DCF (CI_Valuation.xlsx).</p></div>
+ </div>
+ <div class="grid2" style="margin-top:32px">
+  <div class="card" data-id="scen"><h3>Scenario values against today's price</h3>
+   <p class="note">Bars run from the $270 reference price to each scenario value.</p>
+   <div class="chart" id="c-scen" style="height:380px"></div><p class="src">Source: team DCF (8.3% WACC) and P/E scenarios on 2027 EPS of $33.29.</p></div>
+  <div class="card" data-id="rel"><h3>Walmart to Cigna: pay a quarter as much for growth</h3>
+   <p class="note">Valuation metrics at reference prices ($133 WMT, $270 CI). PEG is forward P/E divided by expected EPS growth.</p>
+   <div class="minis"><div class="chart" id="c-rel0"></div><div class="chart" id="c-rel1"></div><div class="chart" id="c-rel2"></div><div class="chart" id="c-rel3"></div></div>
+   <p class="src">Source: Bloomberg; team valuation.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>Consumer Staples Team · FIN 419/589 Applied Portfolio Management · December 2026. Prices and valuation metrics are reference values from November 2026, not live quotations.</p>
+ <p>Forecast intervals reflect model uncertainty only. Scenario probabilities are the team's judgment.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@amcharts/amcharts5@5.25.1/dist/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@amcharts/amcharts5@5.25.1/dist/xy.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@amcharts/amcharts5@5.25.1/dist/percent.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@amcharts/amcharts5@5.25.1/dist/themes/Animated.js"></script>
+<script>
+{
+const D = {"macro":{"ism":{"hist":[{"d":"2023-11","v":47.9},{"d":"2023-12","v":46.5},{"d":"2024-01","v":50.7},{"d":"2024-02","v":48.2},{"d":"2024-03","v":50.4},{"d":"2024-04","v":49.2},{"d":"2024-05","v":46.9},{"d":"2024-06","v":49.4},{"d":"2024-07","v":47.8},{"d":"2024-08","v":45.6},{"d":"2024-09","v":46.5},{"d":"2024-10","v":47.6},{"d":"2024-11","v":50.1},{"d":"2024-12","v":52.0},{"d":"2025-01","v":53.3},{"d":"2025-02","v":48.7},{"d":"2025-03","v":45.6},{"d":"2025-04","v":47.5},{"d":"2025-05","v":48.3},{"d":"2025-06","v":46.9},{"d":"2025-07","v":47.5},{"d":"2025-08","v":51.1},{"d":"2025-09","v":48.7},{"d":"2025-10","v":48.7},{"d":"2025-11","v":47.3},{"d":"2025-12","v":47.4},{"d":"2026-01","v":57.1},{"d":"2026-02","v":55.8},{"d":"2026-03","v":53.5},{"d":"2026-04","v":54.1},{"d":"2026-05","v":56.8},{"d":"2026-06","v":56.0},{"d":"2026-07","v":56.7},{"d":"2026-08","v":53.7},{"d":"2026-09","v":55.3},{"d":"2026-10","v":55.5}],"after":[{"d":"2026-11","v":56.9}],"fc":[{"d":"2026-11","p05":49.338,"p16":51.485,"median":54.342,"p84":57.323,"p95":59.222},{"d":"2026-12","p05":47.171,"p16":49.784,"median":53.596,"p84":57.206,"p95":59.517},{"d":"2027-01","p05":45.665,"p16":48.651,"median":53.099,"p84":57.387,"p95":60.203},{"d":"2027-02","p05":44.124,"p16":47.461,"median":52.705,"p84":57.94,"p95":61.048},{"d":"2027-03","p05":43.101,"p16":46.971,"median":52.385,"p84":58.147,"p95":61.865},{"d":"2027-04","p05":42.463,"p16":46.387,"median":52.334,"p84":58.322,"p95":61.989},{"d":"2027-05","p05":42.166,"p16":45.966,"median":52.104,"p84":58.198,"p95":62.373},{"d":"2027-06","p05":41.284,"p16":45.653,"median":51.881,"p84":58.305,"p95":62.391},{"d":"2027-07","p05":41.043,"p16":45.406,"median":51.698,"p84":58.32,"p95":62.474}],"old":[{"d":"2026-09","p05":49.173,"p16":51.182,"median":54.102,"p84":57.097,"p95":59.065},{"d":"2026-10","p05":47.87,"p16":50.469,"median":54.25,"p84":57.776,"p95":60.245},{"d":"2026-11","p05":46.703,"p16":49.521,"median":54.102,"p84":58.388,"p95":61.294},{"d":"2026-12","p05":45.233,"p16":48.442,"median":53.69,"p84":58.857,"p95":61.983},{"d":"2027-01","p05":44.189,"p16":47.827,"median":53.386,"p84":59.053,"p95":62.868},{"d":"2027-02","p05":43.392,"p16":47.276,"median":53.119,"p84":59.33,"p95":62.986},{"d":"2027-03","p05":43.07,"p16":46.787,"median":52.985,"p84":59.127,"p95":63.234},{"d":"2027-04","p05":41.945,"p16":46.319,"median":52.694,"p84":58.961,"p95":63.374},{"d":"2027-05","p05":41.773,"p16":46.025,"median":52.326,"p84":58.981,"p95":63.193}]},"cpi":{"hist":[{"d":"2023-11","v":3.133},{"d":"2023-12","v":3.316},{"d":"2024-01","v":3.088},{"d":"2024-02","v":3.157},{"d":"2024-03","v":3.487},{"d":"2024-04","v":3.361},{"d":"2024-05","v":3.244},{"d":"2024-06","v":2.97},{"d":"2024-07","v":2.941},{"d":"2024-08","v":2.607},{"d":"2024-09","v":2.426},{"d":"2024-10","v":2.579},{"d":"2024-11","v":2.719},{"d":"2024-12","v":2.871},{"d":"2025-01","v":2.991},{"d":"2025-02","v":2.802},{"d":"2025-03","v":2.382},{"d":"2025-04","v":2.325},{"d":"2025-05","v":2.377},{"d":"2025-06","v":2.68},{"d":"2025-07","v":2.743},{"d":"2025-08","v":2.939},{"d":"2025-09","v":3.023},{"d":"2025-10","v":2.859},{"d":"2025-11","v":2.696},{"d":"2025-12","v":2.653},{"d":"2026-01","v":2.391},{"d":"2026-02","v":2.434},{"d":"2026-03","v":3.286},{"d":"2026-04","v":3.779},{"d":"2026-05","v":4.167},{"d":"2026-06","v":3.464},{"d":"2026-07","v":3.304},{"d":"2026-08","v":3.353},{"d":"2026-09","v":3.717},{"d":"2026-10","v":3.949}],"fc":[{"d":"2026-11","p05":3.979,"p16":4.06,"median":4.187,"p84":4.314,"p95":4.396},{"d":"2026-12","p05":3.874,"p16":4.006,"median":4.212,"p84":4.417,"p95":4.55},{"d":"2027-01","p05":3.966,"p16":4.117,"median":4.351,"p84":4.586,"p95":4.738},{"d":"2027-02","p05":3.943,"p16":4.105,"median":4.355,"p84":4.606,"p95":4.769},{"d":"2027-03","p05":3.164,"p16":3.406,"median":3.781,"p84":4.158,"p95":4.402},{"d":"2027-04","p05":2.505,"p16":2.868,"median":3.433,"p84":4.002,"p95":4.37},{"d":"2027-05","p05":1.957,"p16":2.458,"median":3.24,"p84":4.028,"p95":4.54},{"d":"2027-06","p05":2.449,"p16":3.043,"median":3.972,"p84":4.909,"p95":5.518},{"d":"2027-07","p05":2.457,"p16":3.138,"median":4.203,"p84":5.279,"p95":5.978},{"d":"2027-08","p05":2.063,"p16":2.852,"median":4.087,"p84":5.337,"p95":6.151},{"d":"2027-09","p05":1.326,"p16":2.253,"median":3.708,"p84":5.184,"p95":6.146},{"d":"2027-10","p05":0.79,"p16":1.868,"median":3.562,"p84":5.284,"p95":6.41}],"old":[{"d":"2026-09","p05":3.163,"p16":3.243,"median":3.365,"p84":3.488,"p95":3.568},{"d":"2026-10","p05":3.165,"p16":3.305,"median":3.523,"p84":3.742,"p95":3.883},{"d":"2026-11","p05":3.187,"p16":3.378,"median":3.674,"p84":3.972,"p95":4.164},{"d":"2026-12","p05":3.087,"p16":3.312,"median":3.661,"p84":4.012,"p95":4.239},{"d":"2027-01","p05":3.171,"p16":3.409,"median":3.778,"p84":4.149,"p95":4.389},{"d":"2027-02","p05":3.108,"p16":3.357,"median":3.744,"p84":4.132,"p95":4.383},{"d":"2027-03","p05":2.252,"p16":2.589,"median":3.114,"p84":3.642,"p95":3.983},{"d":"2027-04","p05":1.5,"p16":1.98,"median":2.728,"p84":3.482,"p95":3.971},{"d":"2027-05","p05":0.883,"p16":1.519,"median":2.513,"p84":3.517,"p95":4.169},{"d":"2027-06","p05":1.263,"p16":2.019,"median":3.202,"p84":4.399,"p95":5.178},{"d":"2027-07","p05":1.095,"p16":1.97,"median":3.342,"p84":4.733,"p95":5.639},{"d":"2027-08","p05":0.546,"p16":1.553,"median":3.134,"p84":4.74,"p95":5.788}]}},"cigna":{"seg":[{"y":"2019","est":false,"ev":96.447,"hc":36.519,"evp":5.092,"hcp":3.831,"evm":5.3,"hcm":10.5,"mlr":80.8,"mem":17.137},{"y":"2020","est":false,"ev":116.13,"hc":41.135,"evp":5.363,"hcp":4.031,"evm":4.6,"hcm":9.9,"mlr":78.3,"mem":16.65},{"y":"2021","est":false,"ev":131.912,"hc":44.652,"evp":5.818,"hcp":3.609,"evm":4.4,"hcm":8.1,"mlr":84.0,"mem":17.081},{"y":"2022","est":false,"ev":140.335,"hc":45.036,"evp":6.127,"hcp":4.072,"evm":4.4,"hcm":9.0,"mlr":81.7,"mem":18.004},{"y":"2023","est":false,"ev":153.499,"hc":51.205,"evp":6.442,"hcp":4.478,"evm":4.2,"hcm":8.7,"mlr":81.3,"mem":19.78},{"y":"2024","est":false,"ev":202.155,"hc":52.914,"evp":7.001,"hcp":4.229,"evm":3.5,"hcm":8.0,"mlr":83.2,"mem":19.147},{"y":"2025","est":false,"ev":234.953,"hc":47.163,"evp":7.221,"hcp":4.153,"evm":3.1,"hcm":8.8,"mlr":84.4,"mem":18.118},{"y":"2026E","est":true,"ev":247.102,"hc":46.532,"evp":6.944,"hcp":4.615,"evm":2.78,"hcm":9.9,"mlr":84.32,"mem":18.442},{"y":"2027E","est":true,"ev":259.924,"hc":46.03,"evp":7.145,"hcp":4.964,"evm":2.73,"hcm":10.77,"mlr":83.97,"mem":18.328}],"share":[{"n":"Express Scripts (Cigna)","v":31},{"n":"CVS Caremark","v":26},{"n":"Optum Rx","v":23},{"n":"All others","v":20}],"field":[{"c":"Monte Carlo (5th\u201395th pct.)","lo":158,"hi":603,"mid":342,"midl":"Median"},{"c":"DCF, long term (bear\u2013bull)","lo":260,"hi":502,"mid":416,"midl":"Base"},{"c":"Analyst targets (low\u2013high)","lo":297,"hi":400,"mid":343,"midl":"Average"},{"c":"Own P/E history, 8\u201311x","lo":264,"hi":363,"mid":null,"midl":""},{"c":"6\u20139 month scenarios (P/E)","lo":240,"hi":366,"mid":318,"midl":"Weighted target"}],"scen":[{"c":"DCF stress test (not weighted)","v":121},{"c":"DCF bear \u00b7 25%","v":260},{"c":"DCF base \u00b7 50%","v":416},{"c":"DCF bull \u00b7 25%","v":502},{"c":"P/E bear \u00b7 25% (8x, EPS \u221210%)","v":240},{"c":"P/E base \u00b7 50% (10x)","v":333},{"c":"P/E bull \u00b7 25% (11x)","v":366}],"rel":[{"m":"PEG ratio (P/E \u00f7 growth)","u":"x","wmt":4.6,"ci":1.0,"better":"lower","fmt":"#,##0.0"},{"m":"EV / EBITDA","u":"x","wmt":23.4,"ci":7.1,"better":"lower"},{"m":"Free-cash-flow yield","u":"%","wmt":1.3,"ci":11.5,"better":"higher"},{"m":"Upside to target","u":"%","wmt":4,"ci":18,"better":"higher"}],"fin":[{"y":"2022","est":false,"eps":19.38,"fcf":7.361},{"y":"2023","est":false,"eps":21.65,"fcf":10.24},{"y":"2024","est":false,"eps":22.08,"fcf":8.957},{"y":"2025","est":false,"eps":22.8,"fcf":8.389},{"y":"2026E","est":true,"eps":30.67,"fcf":6.711},{"y":"2027E","est":true,"eps":33.29,"fcf":8.844}],"peers":[{"m":"Forward P/E","u":"x","better":"lower","v":[8.19,14.5,12.59]},{"m":"EV / EBITDA","u":"x","better":"lower","v":[6.76,11.07,10.5]},{"m":"Return on equity","u":"%","better":"higher","v":[16.06,18.25,13.04]},{"m":"Dividend yield","u":"%","better":"higher","v":[2.29,2.7,1.81]}],"peerNames":["Cigna","UnitedHealth","Elevance"],"targets":[390,400,354,346,340,350,304,335,340,360,375,320,338,320,315,315,361,362,320,365,347,297,332,339.6,352],"sens":{"wacc":["7.8% (team CAPM)","8.3% (Bloomberg)","9.0%"],"margin":["3.0%","3.4%","3.7% (base)","4.0%"],"v":[[363,319,273],[424,375,322],[470,416,359],[516,457,396]]},"tbins":[{"a":290,"b":310,"n":2},{"a":310,"b":330,"n":5},{"a":330,"b":350,"n":8},{"a":350,"b":370,"n":7},{"a":370,"b":390,"n":1},{"a":390,"b":410,"n":2}]}};
+const Q = new URLSearchParams(location.search);
+const PNG = Q.get('png');
+if (PNG) {
+  document.body.classList.add('png');
+  if (Q.get('theme')) document.documentElement.dataset.theme = Q.get('theme');
+  const card = document.querySelector('.card[data-id="' + PNG + '"]');
+  if (card) card.classList.add('on');
+  const h = parseInt(Q.get('h'), 10);
+  const fs = parseInt(Q.get('fs'), 10);
+  document.querySelectorAll('.chart').forEach(el => {
+    if (h) el.style.height = h + 'px';
+    if (fs) el.style.fontSize = fs + 'px';
+  });
+}
+const t = s => { const [y, m] = s.split('-'); return new Date(+y, +m - 1, 1).getTime(); };
+let roots = [];
+let C = {};
+
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = n => cs.getPropertyValue(n).trim();
+  C = { bg: v('--bg'), ink: v('--ink'), muted: v('--muted'), grid: v('--grid'), a: v('--a'), b: v('--b') };
+}
+const col = h => am5.color(h);
+
+function mk(id) {
+  const root = am5.Root.new(id);
+  root.setThemes(PNG ? [] : [am5themes_Animated.new(root)]);
+  root.interfaceColors.setAll({ text: col(C.ink), grid: col(C.muted), background: col(C.bg),
+    alternativeBackground: col(C.ink), alternativeText: col(C.bg), secondaryButton: col(C.muted) });
+  roots.push(root);
+  return root;
+}
+
+function xyChart(id, extra) {
+  const root = mk(id);
+  const chart = root.container.children.push(am5xy.XYChart.new(root, Object.assign({
+    panX: false, panY: false, wheelX: 'none', wheelY: 'none', paddingLeft: 0, paddingRight: 8,
+    layout: root.verticalLayout }, extra || {})));
+  return { root, chart };
+}
+
+function legendFor(root, chart, series) {
+  const lg = chart.children.push(am5.Legend.new(root, { centerX: am5.p50, x: am5.p50, marginTop: 6 }));
+  lg.labels.template.setAll({ fill: col(C.ink), fontSize: '0.92em' });
+  lg.markers.template.setAll({ width: 14, height: 14 });
+  lg.data.setAll(series || chart.series.values);
+  return lg;
+}
+
+function tip(root, text) {
+  const tt = am5.Tooltip.new(root, { labelText: text, getFillFromSprite: false, autoTextColor: false });
+  tt.get('background').setAll({ fill: col(C.bg), stroke: col(C.grid), fillOpacity: 0.96 });
+  tt.label.setAll({ fill: col(C.ink), fontSize: '0.92em' });
+  return tt;
+}
+
+function refLine(chart, axis, value, text, o) {
+  o = o || {};
+  const r = axis.createAxisRange(axis.makeDataItem({ value: value, above: true }));
+  r.get('grid').setAll({ visible: true, forceHidden: false, stroke: col(o.color || (o.strong ? C.ink : C.muted)), strokeOpacity: o.strong ? 0.8 : 1,
+    strokeDasharray: [3, 3], strokeWidth: 1.2 });
+  const lb = r.get('label');
+  lb.setAll({ text: text, fill: col(o.color || C.muted), fontSize: '0.9em', inside: true, rotation: 0 });
+  const pc = chart.plotContainer;
+  if (axis instanceof am5xy.ValueAxis && axis.get('renderer') instanceof am5xy.AxisRendererY) {
+    // horizontal line: label sits on the line at the plot's right edge
+    lb.setAll({ centerX: am5.p100, centerY: am5.p100, dy: -2 });
+    lb.adapters.add('x', () => pc.width() - 4);
+  } else {
+    // vertical line: label at the top of the plot, beside the line
+    lb.setAll({ centerY: am5.p100, centerX: o.side === 'left' ? am5.p100 : 0, dx: o.side === 'left' ? -5 : 5 });
+    lb.adapters.add('y', () => -pc.height() - 2);
+  }
+  pc.onPrivate('width', () => lb.markDirtyPosition());
+  pc.onPrivate('height', () => lb.markDirtyPosition());
+  return r;
+}
+
+function dateAxes(root, chart, fmt) {
+  const x = chart.xAxes.push(am5xy.DateAxis.new(root, {
+    baseInterval: { timeUnit: 'month', count: 1 },
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 80 }),
+    tooltip: tip(root, '') }));
+  x.get('dateFormats').month = 'MMM yy';
+  x.get('periodChangeDateFormats').month = 'MMM yyyy';
+  x.get('tooltipDateFormats').month = 'MMM yyyy';
+  x.get('renderer').grid.template.set('visible', false);
+  const y = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+    renderer: am5xy.AxisRendererY.new(root, {}), numberFormat: fmt, extraMax: 0.04, extraMin: 0.04 }));
+  y.get('renderer').grid.template.setAll({ stroke: col(C.grid), strokeOpacity: 1 });
+  return { x, y };
+}
+
+function line(root, chart, x, y, o) {
+  const s = chart.series.push(am5xy.LineSeries.new(root, {
+    name: o.name, xAxis: x, yAxis: y, valueXField: 'x', valueYField: o.f, stroke: col(o.c), fill: col(o.c),
+    tooltip: o.tip ? tip(root, o.tip) : undefined }));
+  s.strokes.template.setAll({ strokeWidth: o.w || 2.5, strokeDasharray: o.dash || [] });
+  if (o.dot) s.bullets.push(() => am5.Bullet.new(root, { sprite: am5.Circle.new(root, {
+    radius: o.dot, fill: col(o.c), stroke: col(C.bg), strokeWidth: 2 }) }));
+  s.data.setAll(o.data);
+  return s;
+}
+
+function fan(id, M, o) {
+  const { root, chart } = xyChart(id);
+  const { x, y } = dateAxes(root, chart, o.fmt);
+  if (o.min !== undefined) y.setAll({ min: o.min, max: o.max, strictMinMax: true });
+  const last = M.hist[M.hist.length - 1];
+  const hist = M.hist.map(r => ({ x: t(r.d), v: r.v }));
+  const fc = [{ x: t(last.d), p05: last.v, p16: last.v, median: last.v, p84: last.v, p95: last.v, origin: true }]
+    .concat(M.fc.map(r => Object.assign({ x: t(r.d) }, r)));
+  const band = (lo, hi, op, name) => {
+    const s = chart.series.push(am5xy.LineSeries.new(root, { name: name, xAxis: x, yAxis: y, valueXField: 'x',
+      valueYField: hi, openValueYField: lo, stroke: col(C.b), fill: col(C.b) }));
+    s.strokes.template.set('visible', false);
+    s.fills.template.setAll({ visible: true, fillOpacity: op });
+    s.data.setAll(fc);
+    return s;
+  };
+  band('p05', 'p95', 0.13, '90% interval');
+  band('p16', 'p84', 0.24, '68% interval');
+  const u = o.unit;
+  line(root, chart, x, y, { name: 'Actual', f: 'v', c: C.a, data: hist,
+    tip: "{valueX.formatDate('MMM yyyy')} actual: [bold]{valueY.formatNumber('" + o.tf + "')}" + u + '[/]' });
+  line(root, chart, x, y, { name: 'Median forecast', f: 'median', c: C.b, dash: [7, 4], data: fc,
+    tip: "{valueX.formatDate('MMM yyyy')} forecast: [bold]{valueY.formatNumber('" + o.tf + "')}" + u +
+      "[/]\n68%: {p16.formatNumber('" + o.tf + "')}–{p84.formatNumber('" + o.tf + "')}" + u +
+      "\n90%: {p05.formatNumber('" + o.tf + "')}–{p95.formatNumber('" + o.tf + "')}" + u });
+  if (M.after && M.after.length) {
+    line(root, chart, x, y, { name: 'Released after sample', f: 'v', c: C.a, w: 0, dot: 6,
+      data: M.after.map(r => ({ x: t(r.d), v: r.v })),
+      tip: "{valueX.formatDate('MMM yyyy')} release: [bold]{valueY.formatNumber('" + o.tf + "')}" + u + '[/]' });
+  }
+  refLine(chart, y, o.ref, o.refLabel);
+  const start = x.createAxisRange(x.makeDataItem({ value: t(last.d), above: true }));
+  start.get('grid').setAll({ visible: true, forceHidden: false, stroke: col(C.muted), strokeOpacity: 0.6 });
+  start.get('label').set('forceHidden', true);
+  const fl = chart.plotContainer.children.push(am5.Label.new(root, { text: 'Forecast →', y: 4, dx: 6,
+    fill: col(C.muted), fontSize: '0.9em' }));
+  fl.adapters.add('x', () => x.get('renderer').positionToCoordinate(x.valueToPosition(t(last.d))));
+  x.on('start', () => fl.markDirtyPosition());
+  chart.plotContainer.onPrivate('width', () => fl.markDirtyPosition());
+  const cur = chart.set('cursor', am5xy.XYCursor.new(root, { behavior: 'none', xAxis: x }));
+  cur.lineY.set('visible', false);
+  legendFor(root, chart);
+  chart.set('ariaLabel', o.aria);
+  chart.appear(800, 50);
+}
+
+function revision(id, M, o) {
+  const { root, chart } = xyChart(id);
+  const { x, y } = dateAxes(root, chart, o.fmt);
+  const hist = M.hist.slice(-12).map(r => ({ x: t(r.d), v: r.v }));
+  line(root, chart, x, y, { name: 'Actual', f: 'v', c: C.a, data: hist,
+    tip: "{valueX.formatDate('MMM yyyy')} actual: [bold]{valueY.formatNumber('" + o.tf + "')}" + o.unit });
+  // each forecast line starts from the last actual value its run was estimated on
+  const prev = d => { const [yy, mm] = d.split('-').map(Number); const z = new Date(yy, mm - 2, 1); return z.getTime(); };
+  const anchor = rows => { const h = M.hist.find(r => t(r.d) === prev(rows[0].d)); return h ? [{ x: t(h.d), median: h.v }] : []; };
+  line(root, chart, x, y, { name: 'Presentation forecast', f: 'median', c: C.muted, dash: [4, 4], w: 2, dot: 3.5,
+    data: anchor(M.old).concat(M.old.map(r => ({ x: t(r.d), median: r.median }))),
+    tip: "Presentation: [bold]{valueY.formatNumber('" + o.tf + "')}" + o.unit });
+  line(root, chart, x, y, { name: 'Updated forecast', f: 'median', c: C.b, w: 2.5, dot: 4,
+    data: anchor(M.fc).concat(M.fc.map(r => ({ x: t(r.d), median: r.median }))),
+    tip: "Updated: [bold]{valueY.formatNumber('" + o.tf + "')}" + o.unit });
+  refLine(chart, y, o.ref, o.refLabel);
+  chart.children.unshift(am5.Label.new(root, { text: o.title, fontWeight: '600', fill: col(C.ink), paddingBottom: 6 }));
+  const cur = chart.set('cursor', am5xy.XYCursor.new(root, { behavior: 'none', xAxis: x }));
+  cur.lineY.set('visible', false);
+  legendFor(root, chart);
+  chart.set('ariaLabel', o.aria);
+  chart.appear(800, 50);
+}
+
+function catAxes(root, chart, data, fmt) {
+  const x = chart.xAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'y',
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 30, cellStartLocation: 0.12, cellEndLocation: 0.88 }) }));
+  x.get('renderer').grid.template.set('visible', false);
+  x.data.setAll(data);
+  const y = chart.yAxes.push(am5xy.ValueAxis.new(root, { renderer: am5xy.AxisRendererY.new(root, {}),
+    numberFormat: fmt, min: 0, extraMax: 0.06 }));
+  y.get('renderer').grid.template.setAll({ stroke: col(C.grid), strokeOpacity: 1 });
+  const r = x.createAxisRange(x.makeDataItem({ category: '2026E', endCategory: '2027E' }));
+  r.get('axisFill').setAll({ visible: true, fill: col(C.muted), fillOpacity: 0.09 });
+  r.get('label').setAll({ text: 'Estimates', inside: true, rotation: 0, location: 0.5 });
+  r.get('label').setAll({ visible: false });
+  return { x, y };
+}
+
+function stacked(id, data, keys, o) {
+  const { root, chart } = xyChart(id);
+  const { x, y } = catAxes(root, chart, data, o.fmt);
+  keys.forEach(k => {
+    const s = chart.series.push(am5xy.ColumnSeries.new(root, { name: k.n, xAxis: x, yAxis: y, stacked: true,
+      valueYField: k.f, categoryXField: 'y', fill: col(k.c), stroke: col(C.bg),
+      tooltip: tip(root, '{name}, {categoryX}: [bold]$' + "{valueY.formatNumber('#.0')}" + 'bn[/]') }));
+    s.columns.template.setAll({ strokeWidth: 2, width: am5.percent(100) });
+    s.columns.template.adapters.add('fillOpacity', (v, tg) => tg.dataItem && tg.dataItem.dataContext.est ? 0.6 : 1);
+    s.data.setAll(data);
+  });
+  const tot = chart.series.push(am5xy.LineSeries.new(root, { xAxis: x, yAxis: y, valueYField: 'tot', categoryXField: 'y',
+    stroke: col(C.ink) }));
+  tot.strokes.template.set('visible', false);
+  tot.bullets.push(() => am5.Bullet.new(root, { locationY: 1, sprite: am5.Label.new(root, { text: "{valueY.formatNumber('#.')}",
+    populateText: true, centerX: am5.p50, centerY: am5.p100, dy: -2, fill: col(C.muted), fontSize: '0.85em' }) }));
+  tot.data.setAll(data.map(d => ({ y: d.y, tot: keys.reduce((a, k) => a + d[k.f], 0) })));
+  legendFor(root, chart, chart.series.values.slice(0, keys.length));
+  chart.set('cursor', am5xy.XYCursor.new(root, { behavior: 'none', xAxis: x })).lineY.set('visible', false);
+  chart.set('ariaLabel', o.aria);
+  chart.appear(800, 50);
+}
+
+function catLines(id, data, keys, o) {
+  const { root, chart } = xyChart(id);
+  const { x, y } = catAxes(root, chart, data, o.fmt);
+  if (o.min !== undefined) y.setAll({ min: o.min, max: o.max, strictMinMax: true });
+  keys.forEach(k => {
+    const s = chart.series.push(am5xy.LineSeries.new(root, { name: k.n, xAxis: x, yAxis: y, valueYField: k.f,
+      categoryXField: 'y', stroke: col(k.c), fill: col(k.c),
+      tooltip: tip(root, (keys.length > 1 ? '{name}, ' : '') + "{categoryX}: [bold]{valueY.formatNumber('" + o.tf + "')}" + o.unit + '[/]') }));
+    s.strokes.template.setAll({ strokeWidth: 2.5 });
+    s.bullets.push((r, se, di) => am5.Bullet.new(root, { sprite: am5.Circle.new(root, { radius: 4.5, fill: col(k.c),
+      stroke: col(C.bg), strokeWidth: 2 }) }));
+    s.bullets.push((r, se, di) => {
+      const yy = di.dataContext.y;
+      if (yy !== data[0].y && yy !== data[data.length - 1].y && yy !== '2025') return undefined;
+      return am5.Bullet.new(root, { sprite: am5.Label.new(root, { text: "{valueY.formatNumber('" + o.tf + "')}" + o.unit,
+        populateText: true, centerX: am5.p50, centerY: k.below ? 0 : am5.p100, dy: k.below ? 8 : -8,
+        fill: col(C.ink), fontSize: '0.85em' }) });
+    });
+    s.data.setAll(data);
+  });
+  if (keys.length > 1) legendFor(root, chart);
+  if (o.title) chart.children.unshift(am5.Label.new(root, { text: o.title, fontWeight: '600', fill: col(C.ink), paddingBottom: 6 }));
+  chart.set('cursor', am5xy.XYCursor.new(root, { behavior: 'none', xAxis: x })).lineY.set('visible', false);
+  chart.set('ariaLabel', o.aria);
+  chart.appear(800, 50);
+}
+
+function columns(id, data, f, o) {
+  const { root, chart } = xyChart(id);
+  const { x, y } = catAxes(root, chart, data, o.fmt);
+  if (o.min !== undefined) y.setAll({ min: o.min, max: o.max, strictMinMax: true });
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueYField: f, categoryXField: 'y',
+    fill: col(C.a), tooltip: tip(root, "{categoryX}: [bold]{valueY.formatNumber('" + o.tf + "')}" + o.unit + '[/]') }));
+  s.columns.template.setAll({ strokeOpacity: 0, cornerRadiusTL: 4, cornerRadiusTR: 4, width: am5.percent(100) });
+  s.columns.template.adapters.add('fillOpacity', (v, tg) => tg.dataItem && tg.dataItem.dataContext.est ? 0.6 : 1);
+  s.bullets.push(() => am5.Bullet.new(root, { locationY: 1, sprite: am5.Label.new(root, {
+    text: "{valueY.formatNumber('" + o.tf + "')}", populateText: true, centerX: am5.p50, centerY: am5.p100, dy: -3,
+    fill: col(C.ink), fontSize: '0.85em' }) }));
+  s.data.setAll(data);
+  if (o.title) chart.children.unshift(am5.Label.new(root, { text: o.title, fontWeight: '600', fill: col(C.ink), paddingBottom: 6 }));
+  chart.set('ariaLabel', o.aria);
+  chart.appear(800, 50);
+}
+
+function donut(id, data) {
+  const root = mk(id);
+  const chart = root.container.children.push(am5percent.PieChart.new(root, { innerRadius: am5.percent(58),
+    radius: am5.percent(66), layout: root.horizontalLayout }));
+  const s = chart.series.push(am5percent.PieSeries.new(root, { valueField: 'v', categoryField: 'n', alignLabels: true }));
+  s.get('colors').set('colors', [col(C.b), col(C.a), col(C.muted), am5.Color.lighten(col(C.muted), 0.55)]);
+  s.slices.template.setAll({ stroke: col(C.bg), strokeWidth: 2, tooltipText: '{category}: [bold]{value}%[/]' });
+  s.slices.template.set('tooltip', tip(root, ''));
+  s.labels.template.setAll({ text: '{category}\n[bold]{value}%[/]', fill: col(C.ink), fontSize: '0.92em', oversizedBehavior: 'wrap', maxWidth: 120 });
+  s.slices.template.setAll({ toggleKey: 'none' });
+  s.slices.template.states.create('hover', { scale: 1.02 });
+  s.ticks.template.setAll({ stroke: col(C.muted) });
+  s.data.setAll(data);
+  chart.seriesContainer.children.push(am5.Label.new(root, { text: '[bold fontSize:1.9em]31%[/]\nof claims', textAlign: 'center',
+    centerX: am5.p50, centerY: am5.p50, fill: col(C.ink) }));
+  chart.set('ariaLabel', 'Donut chart of 2025 U.S. prescription claims share: Express Scripts 31%, CVS Caremark 26%, Optum Rx 23%, all others 20%.');
+  s.appear(800, 50);
+}
+
+function field(id, data) {
+  const { root, chart } = xyChart(id, { paddingTop: 22, paddingRight: 26 });
+  const y = chart.yAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'c',
+    renderer: am5xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 20, cellStartLocation: 0.2, cellEndLocation: 0.8 }) }));
+  y.get('renderer').grid.template.set('visible', false);
+  y.get('renderer').labels.template.setAll({ fill: col(C.ink), oversizedBehavior: 'wrap', maxWidth: 200, textAlign: 'end' });
+  y.data.setAll(data);
+  const x = chart.xAxes.push(am5xy.ValueAxis.new(root, { min: 100, max: 650, strictMinMax: true, numberFormat: "'$'#.",
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 60 }) }));
+  x.get('renderer').grid.template.setAll({ stroke: col(C.grid), strokeOpacity: 1 });
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueXField: 'hi', openValueXField: 'lo',
+    categoryYField: 'c', fill: col(C.a), tooltip: tip(root, '{categoryY}: [bold]${openValueX}–${valueX}[/]') }));
+  s.columns.template.setAll({ height: am5.percent(100), strokeOpacity: 0, cornerRadiusTL: 3, cornerRadiusTR: 3, cornerRadiusBL: 3, cornerRadiusBR: 3, fillOpacity: 0.85 });
+  s.bullets.push(() => am5.Bullet.new(root, { locationX: 0, sprite: am5.Label.new(root, { text: '${openValueX}',
+    populateText: true, centerX: am5.p100, centerY: am5.p50, dx: -6, fill: col(C.ink), fontSize: '0.9em' }) }));
+  s.bullets.push(() => am5.Bullet.new(root, { locationX: 1, sprite: am5.Label.new(root, { text: '${valueX}',
+    populateText: true, centerX: 0, centerY: am5.p50, dx: 6, fill: col(C.ink), fontSize: '0.9em' }) }));
+  s.data.setAll(data);
+  const m = chart.series.push(am5xy.LineSeries.new(root, { xAxis: x, yAxis: y, valueXField: 'mid', categoryYField: 'c',
+    stroke: col(C.b), tooltip: tip(root, '{midl}: [bold]${valueX}[/]') }));
+  m.strokes.template.set('visible', false);
+  m.bullets.push(() => am5.Bullet.new(root, { sprite: am5.Circle.new(root, { radius: 7, fill: col(C.b), stroke: col(C.bg), strokeWidth: 2.5 }) }));
+  m.data.setAll(data.filter(d => d.mid));
+  refLine(chart, x, 270, 'Today $270', { strong: true, side: 'left' });
+  refLine(chart, x, 318, 'Target $318', { strong: true, color: C.b });
+  chart.set('cursor', am5xy.XYCursor.new(root, { behavior: 'none', yAxis: y })).lineX.set('visible', false);
+  chart.set('ariaLabel', 'Valuation football field for Cigna with ranges from Monte Carlo, DCF, analyst targets, own P/E history and 6 to 9 month scenarios, against today 270 dollars and target 318 dollars.');
+  chart.appear(800, 50);
+}
+
+function scenarios(id, data) {
+  const { root, chart } = xyChart(id, { paddingTop: 22, paddingRight: 26 });
+  const rows = data.map(d => Object.assign({ open: 270, retS: (d.v >= 270 ? '+' : '−') + Math.abs(Math.round(100 * (d.v / 270 - 1))) + '%' }, d));
+  const y = chart.yAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'c',
+    renderer: am5xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 16, cellStartLocation: 0.15, cellEndLocation: 0.85 }) }));
+  y.get('renderer').grid.template.set('visible', false);
+  y.get('renderer').labels.template.setAll({ fill: col(C.ink), oversizedBehavior: 'wrap', maxWidth: 190, textAlign: 'end' });
+  y.data.setAll(rows);
+  const x = chart.xAxes.push(am5xy.ValueAxis.new(root, { min: 0, max: 600, strictMinMax: true, numberFormat: "'$'#.",
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 60 }) }));
+  x.get('renderer').grid.template.setAll({ stroke: col(C.grid), strokeOpacity: 1 });
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueXField: 'v', openValueXField: 'open',
+    categoryYField: 'c', tooltip: tip(root, '{categoryY}: [bold]${valueX}[/] ({retS})') }));
+  s.columns.template.setAll({ height: am5.percent(100), strokeOpacity: 0 });
+  s.columns.template.adapters.add('fill', (v, tg) => tg.dataItem ? col(tg.dataItem.dataContext.v < 270 ? C.a : C.b) : v);
+  s.bullets.push((r, se, di) => {
+    const down = di.dataContext.v < 270;
+    const inside = Math.abs(di.dataContext.v - 270) > 120; // long bars carry their label inside
+    const left = down !== inside; // label extends leftward from the bar end
+    return am5.Bullet.new(root, { locationX: 1, sprite: am5.Label.new(root, {
+      text: '${valueX} ({retS})', populateText: true, centerY: am5.p50,
+      centerX: left ? am5.p100 : 0, dx: left ? -6 : 6, fill: col(inside ? '#ffffff' : C.ink),
+      fontWeight: inside ? '600' : '400', fontSize: '0.88em' }) });
+  });
+  s.data.setAll(rows);
+  refLine(chart, x, 270, 'Today $270', { strong: true });
+  chart.set('ariaLabel', 'Horizontal bars from the 270 dollar reference price to each DCF and P/E scenario value for Cigna.');
+  chart.appear(800, 50);
+}
+
+function rel(id, r) {
+  const { root, chart } = xyChart(id);
+  const data = [{ y: 'Walmart', v: r.wmt }, { y: 'Cigna', v: r.ci }];
+  const x = chart.xAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'y',
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 20, cellStartLocation: 0.18, cellEndLocation: 0.82 }) }));
+  x.get('renderer').grid.template.set('visible', false);
+  x.data.setAll(data);
+  const y = chart.yAxes.push(am5xy.ValueAxis.new(root, { min: 0, extraMax: 0.2, renderer: am5xy.AxisRendererY.new(root, {}) }));
+  y.get('renderer').labels.template.set('visible', false);
+  y.get('renderer').grid.template.set('visible', false);
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueYField: 'v', categoryXField: 'y',
+    tooltip: tip(root, '{categoryX}: [bold]{valueY}' + r.u + '[/]') }));
+  s.columns.template.setAll({ strokeOpacity: 0, cornerRadiusTL: 4, cornerRadiusTR: 4, width: am5.percent(100) });
+  s.columns.template.adapters.add('fill', (v, tg) => tg.dataItem ? col(tg.dataItem.dataContext.y === 'Cigna' ? C.b : C.a) : v);
+  s.bullets.push(() => am5.Bullet.new(root, { locationY: 1, sprite: am5.Label.new(root, { text: (r.fmt ? '{valueY.formatNumber("' + r.fmt + '")}' : '{valueY}') + r.u,
+    populateText: true, centerX: am5.p50, centerY: am5.p100, dy: -4, fill: col(C.ink), fontWeight: '600' }) }));
+  s.data.setAll(data);
+  chart.children.unshift(am5.Label.new(root, { text: r.m + '\n[' + C.muted + ' fontWeight:400](' + r.better + ' is better)[/]',
+    fontWeight: '600', fill: col(C.ink), paddingBottom: 4 }));
+  chart.set('ariaLabel', r.m + ': Walmart ' + r.wmt + r.u + ', Cigna ' + r.ci + r.u + '.');
+  chart.appear(800, 50);
+}
+
+function peer(id, r, names) {
+  const { root, chart } = xyChart(id);
+  const data = names.map((n, i) => ({ y: n, v: r.v[i] }));
+  const x = chart.xAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'y',
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 10, cellStartLocation: 0.12, cellEndLocation: 0.88 }) }));
+  x.get('renderer').grid.template.set('visible', false);
+  x.get('renderer').labels.template.setAll({ oversizedBehavior: 'fit', maxWidth: 84, textAlign: 'center' });
+  x.data.setAll(data);
+  const y = chart.yAxes.push(am5xy.ValueAxis.new(root, { min: 0, extraMax: 0.22, renderer: am5xy.AxisRendererY.new(root, {}) }));
+  y.get('renderer').labels.template.set('visible', false);
+  y.get('renderer').grid.template.set('visible', false);
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueYField: 'v', categoryXField: 'y',
+    tooltip: tip(root, '{categoryX}: [bold]{valueY}' + r.u + '[/]') }));
+  s.columns.template.setAll({ strokeOpacity: 0, cornerRadiusTL: 4, cornerRadiusTR: 4, width: am5.percent(100) });
+  s.columns.template.adapters.add('fill', (v, tg) => tg.dataItem ? col(tg.dataItem.dataContext.y === 'Cigna' ? C.b : C.a) : v);
+  s.bullets.push(() => am5.Bullet.new(root, { locationY: 1, sprite: am5.Label.new(root, { text: "{valueY.formatNumber('#.0')}" + r.u,
+    populateText: true, centerX: am5.p50, centerY: am5.p100, dy: -4, fill: col(C.ink), fontWeight: '600' }) }));
+  s.data.setAll(data);
+  chart.children.unshift(am5.Label.new(root, { text: r.m + '\n[' + C.muted + ' fontWeight:400](' + r.better + ' is better)[/]',
+    fontWeight: '600', fill: col(C.ink), paddingBottom: 4, oversizedBehavior: 'wrap', maxWidth: 260 }));
+  chart.set('ariaLabel', r.m + ': ' + data.map(d => d.y + ' ' + d.v + r.u).join(', ') + '.');
+  chart.appear(800, 50);
+}
+
+function targets(id, bins) {
+  const { root, chart } = xyChart(id, { paddingTop: 22, paddingRight: 16 });
+  const x = chart.xAxes.push(am5xy.ValueAxis.new(root, { min: 260, max: 410, strictMinMax: true, numberFormat: "'$'#.",
+    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 50 }) }));
+  x.get('renderer').grid.template.set('visible', false);
+  const y = chart.yAxes.push(am5xy.ValueAxis.new(root, { min: 0, max: 10, strictMinMax: true, numberFormat: '#.',
+    renderer: am5xy.AxisRendererY.new(root, { minGridDistance: 30 }) }));
+  y.get('renderer').grid.template.setAll({ stroke: col(C.grid), strokeOpacity: 1 });
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, valueXField: 'b', openValueXField: 'a',
+    valueYField: 'n', fill: col(C.a), stroke: col(C.bg),
+    tooltip: tip(root, "${openValueX}–${valueX}: [bold]{valueY} analysts[/]") }));
+  s.columns.template.setAll({ strokeWidth: 2, cornerRadiusTL: 3, cornerRadiusTR: 3 });
+  s.bullets.push(() => am5.Bullet.new(root, { locationY: 1, sprite: am5.Label.new(root, { text: '{valueY}', populateText: true,
+    centerX: am5.p50, centerY: am5.p100, dy: -3, fill: col(C.ink), fontSize: '0.9em' }) }));
+  s.data.setAll(bins);
+  refLine(chart, x, 270, 'Today $270', { strong: true });
+  refLine(chart, x, 343.25, 'Consensus $343', { strong: true, color: C.b });
+  chart.children.push(am5.Label.new(root, { text: 'Number of analysts by price target', fill: col(C.muted), fontSize: '0.9em',
+    x: am5.p50, centerX: am5.p50, paddingTop: 4 }));
+  chart.set('ariaLabel', 'Histogram of 25 analyst price targets for Cigna between 297 and 400 dollars, consensus 343, all above the 270 dollar price.');
+  chart.appear(800, 50);
+}
+
+function heat(id, S) {
+  const { root, chart } = xyChart(id, { paddingRight: 4 });
+  const data = [];
+  S.margin.forEach((m, i) => S.wacc.forEach((w, j) => data.push({ m: m, w: w, v: S.v[i][j], base: i === 2 && j === 1 })));
+  const x = chart.xAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'w', renderer: am5xy.AxisRendererX.new(root, { opposite: true, minGridDistance: 10 }) }));
+  x.get('renderer').grid.template.set('visible', false);
+  x.get('renderer').labels.template.setAll({ oversizedBehavior: 'wrap', maxWidth: 120, textAlign: 'center' });
+  x.data.setAll(S.wacc.map(w => ({ w: w })));
+  const y = chart.yAxes.push(am5xy.CategoryAxis.new(root, { categoryField: 'm', renderer: am5xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 10 }) }));
+  y.get('renderer').grid.template.set('visible', false);
+  y.data.setAll(S.margin.map(m => ({ m: m })));
+  const s = chart.series.push(am5xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, categoryXField: 'w', categoryYField: 'm',
+    valueField: 'v', tooltip: tip(root, 'Margin {categoryY}, WACC {categoryX}: [bold]${value}[/]') }));
+  s.columns.template.setAll({ width: am5.percent(100), height: am5.percent(100), stroke: col(C.bg), strokeWidth: 3 });
+  s.columns.template.adapters.add('stroke', (v, tg) => tg.dataItem && tg.dataItem.dataContext.base ? col(C.b) : v);
+  s.columns.template.adapters.add('strokeWidth', (v, tg) => tg.dataItem && tg.dataItem.dataContext.base ? 4 : v);
+  const vs = data.map(d => d.v), lo = Math.min(...vs), hi = Math.max(...vs);
+  const cLo = am5.Color.lighten(col(C.a), 0.82), cHi = col(C.a);
+  s.columns.template.adapters.add('fill', (v, tg) => tg.dataItem ? am5.Color.interpolate((tg.dataItem.dataContext.v - lo) / (hi - lo), cLo, cHi) : v);
+  s.bullets.push((r, se, di) => am5.Bullet.new(root, { locationX: 0.5, locationY: 0.5, sprite: am5.Label.new(root, {
+    text: '${value}', populateText: true, centerX: am5.p50, centerY: am5.p50, fontWeight: '600',
+    fill: col(di.dataContext.v >= 400 ? '#ffffff' : C.ink) }) }));
+  s.data.setAll(data);
+  chart.children.unshift(am5.Label.new(root, { text: 'Discount rate (WACC) →', fill: col(C.muted), fontSize: '0.9em', paddingBottom: 2 }));
+  chart.set('ariaLabel', 'Heatmap of DCF base-case value per share by operating margin and WACC, from 273 to 516 dollars; base case 416 dollars.');
+  chart.appear(800, 50);
+}
+
+function drawAll() {
+  readColors();
+  roots.forEach(r => r.dispose());
+  roots = [];
+  const M = D.macro, G = D.cigna;
+  fan('c-ism', M.ism, { fmt: '#.', tf: '#.0', unit: '', ref: 50, refLabel: '50 = expansion line', min: 38, max: 66,
+    aria: 'ISM New Orders actual values for three years and a nine-month BVAR forecast with 68 and 90 percent intervals.' });
+  fan('c-cpi', M.cpi, { fmt: "#.0'%'", tf: '#.00', unit: '%', ref: 2, refLabel: 'Fed 2% target', min: 0, max: 7,
+    aria: 'CPI year-over-year inflation actual values for three years and a twelve-month LassoCV forecast with 68 and 90 percent intervals.' });
+  revision('c-revi', M.ism, { fmt: '#.', tf: '#.0', unit: '', ref: 50, refLabel: '50', title: 'ISM New Orders',
+    aria: 'ISM New Orders presentation versus updated median forecasts.' });
+  revision('c-revc', M.cpi, { fmt: "#.0'%'", tf: '#.00', unit: '%', ref: 2, refLabel: '2% target', title: 'CPI inflation, y/y',
+    aria: 'CPI inflation presentation versus updated median forecasts.' });
+  stacked('c-segrev', G.seg, [{ n: 'Evernorth (Express Scripts)', f: 'ev', c: C.b }, { n: 'Cigna Healthcare', f: 'hc', c: C.a }],
+    { fmt: "'$'#.", aria: 'Stacked columns of Cigna adjusted revenue by segment from 2019 to 2027 estimates.' });
+  stacked('c-segpti', G.seg, [{ n: 'Evernorth (Express Scripts)', f: 'evp', c: C.b }, { n: 'Cigna Healthcare', f: 'hcp', c: C.a }],
+    { fmt: "'$'#.", aria: 'Stacked columns of Cigna adjusted pre-tax income by segment from 2019 to 2027 estimates.' });
+  catLines('c-margin', G.seg, [{ n: 'Cigna Healthcare', f: 'hcm', c: C.a }, { n: 'Evernorth (Express Scripts)', f: 'evm', c: C.b, below: true }],
+    { fmt: "#.'%'", tf: '#.0', unit: '%', min: 0, max: 12, aria: 'Lines of adjusted operating margin by segment, 2019 to 2027 estimates.' });
+  donut('c-share', G.share);
+  catLines('c-mlr', G.seg, [{ n: 'Medical loss ratio', f: 'mlr', c: C.a }],
+    { fmt: "#.'%'", tf: '#.0', unit: '%', min: 76, max: 86, title: 'Medical loss ratio', aria: 'Line of Cigna medical loss ratio, 2019 to 2027 estimates.' });
+  columns('c-mem', G.seg, 'mem', { fmt: "#.'M'", tf: '#.0', unit: 'M', min: 0, max: 22, title: 'Medical members, millions',
+    aria: 'Columns of Cigna total medical membership in millions, 2019 to 2027 estimates.' });
+  field('c-field', G.field);
+  scenarios('c-scen', G.scen);
+  G.rel.forEach((r, i) => rel('c-rel' + i, r));
+  columns('c-eps', G.fin, 'eps', { fmt: "'$'#.", tf: '#.00', unit: '', min: 0, max: 38, title: 'Adjusted EPS ($)',
+    aria: 'Columns of Cigna adjusted EPS from 2022 to 2027 estimates.' });
+  columns('c-fcf', G.fin, 'fcf', { fmt: "'$'#.", tf: '#.0', unit: '', min: 0, max: 12, title: 'Free cash flow ($ billions)',
+    aria: 'Columns of Cigna free cash flow in billions from 2022 to 2027 estimates.' });
+  G.peers.forEach((r, i) => peer('c-peer' + i, r, G.peerNames));
+  targets('c-anr', G.tbins);
+  heat('c-sens', G.sens);
+}
+
+const start = () => { try { drawAll(); } catch (e) { console.error(e); } };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+const redraw = new MutationObserver(start);
+redraw.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', start);
+}
+</script>
+</body>
+</html>
