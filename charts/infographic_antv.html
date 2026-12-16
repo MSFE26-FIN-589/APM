@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cigna Investment Thesis - Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#13294B; --orange:#E84A27; --ink:#1d2433; --muted:#5b6475; --line:#dfe3ea; --tint:#f4f6f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #e9ecf1; }
+  .page { width: 816px; min-height: 1056px; margin: 24px auto; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,.12); display: flex; flex-direction: column; }
+  body.print { background: #fff; }
+  body.print .page { margin: 0; box-shadow: none; }
+  header { background: var(--navy); color: #fff; padding: 26px 36px 22px; }
+  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #aebbd2; font-weight: 600; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1.15; margin: 6px 0 6px; font-weight: 700; }
+  h1 em { font-style: normal; color: #FF8A66; }
+  .sub { font-size: 13px; color: #d5dceb; max-width: 680px; line-height: 1.45; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.08); border-left: 3px solid var(--orange); padding: 9px 12px; border-radius: 2px; }
+  .kpi b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .kpi span { font-size: 11px; color: #c9d2e3; line-height: 1.35; display: block; }
+  main { padding: 14px 36px 8px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  section h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); font-weight: 700;
+    border-bottom: 1.5px solid var(--navy); padding-bottom: 4px; display: flex; gap: 8px; align-items: baseline; }
+  section h2 .n { color: var(--orange); }
+  section h2 .t { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 12px; margin-left: auto; }
+  .ig { width: 100%; }
+  .swap { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+  .swap th { text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  .swap th.ci { color: var(--orange); }
+  .swap td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .swap td:first-child { text-align: left; color: var(--muted); }
+  .swap td.ci { font-weight: 700; color: var(--navy); background: #fdf1ed; }
+  .swapnote { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; font-style: italic; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  footer { padding: 8px 36px 14px; font-size: 9.5px; color: var(--muted); border-top: 1px solid var(--line); margin: 0 36px; padding-left: 0; padding-right: 0; line-height: 1.4; }
+  .export { position: fixed; top: 12px; right: 12px; font: 600 12px Inter, sans-serif; background: var(--navy); color: #fff; border: 0; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+  body.print .export { display: none; }
+</style>
+</head>
+<body>
+<button class="export" id="export">Export SVGs</button>
+<div class="page">
+  <header>
+    <div class="kicker">Investment thesis at a glance · December 2026</div>
+    <h1>Buy The Cigna Group, <em>sell Walmart</em></h1>
+    <p class="sub">Our models point to slowing growth with sticky inflation. We recommend rotating out of Walmart, priced at 46 times earnings, into Cigna, an essential-demand health-care business priced at 8 times.</p>
+    <div class="kpis">
+      <div class="kpi"><b>$318</b><span>6–9 month price target<br>+18% vs. $270</span></div>
+      <div class="kpi"><b>$416</b><span>DCF base-case value<br>+54% long-term upside</span></div>
+      <div class="kpi"><b>8.2x</b><span>Forward P/E<br>vs. 46.1x for Walmart</span></div>
+      <div class="kpi"><b>71%</b><span>Monte Carlo runs above<br>$270 (20,000 runs)</span></div>
+    </div>
+  </header>
+  <main>
+    <section><h2><span class="n">1</span> The macro view <span class="t">Re-estimated on data through October 2026</span></h2><div class="ig" id="ig-macro" style="height:120px"></div></section>
+    <section><h2><span class="n">2</span> Why Cigna <span class="t">Four pillars of the thesis</span></h2><div class="ig" id="ig-thesis" style="height:218px"></div></section>
+    <div class="row">
+      <section><h2><span class="n">3</span> Valuation <span class="t">$ per share</span></h2><div class="ig" id="ig-val" style="height:214px"></div></section>
+      <section><h2><span class="n">4</span> Funding the trade <span class="t">Sell WMT $133, buy CI $270</span></h2>
+        <table class="swap">
+          <thead><tr><th></th><th>Walmart</th><th class="ci">Cigna</th></tr></thead>
+          <tbody>
+            <tr><td>Forward P/E</td><td>46.1x</td><td class="ci">8.2x</td></tr>
+            <tr><td>Street target upside</td><td>+4%</td><td class="ci">+27%</td></tr>
+            <tr><td>Our DCF base case vs. price</td><td>−56%</td><td class="ci">+54%</td></tr>
+            <tr><td>DCF range, bear to bull</td><td>$34–$91</td><td class="ci">$260–$502</td></tr>
+          </tbody>
+        </table>
+        <p class="swapnote">Walmart is a high-quality business priced like a technology stock; Cigna is a market leader priced for a crisis.</p></section>
+    </div>
+    <section><h2><span class="n">5</span> Risks we monitor <span class="t">Next check: Q4 earnings, 4 Feb 2027</span></h2><div class="ig" id="ig-risk" style="height:100px"></div></section>
+  </main>
+  <footer>Sources: Bloomberg (segment, valuation, analyst and peer data, 23 Nov 2026); ISM; BLS; Drug Channels Institute; team BVAR and LassoCV models; team DCF (8.3% WACC), P/E scenarios on 2027 EPS of $33.29 and Monte Carlo simulation. Reference prices: CI $270, WMT $133. This is a summary of the full report.</footer>
+</div>
+
+<script src="https://unpkg.com/@antv/infographic@0.2.20/dist/infographic.min.js"></script>
+<script src="infographic_icons.js"></script>
+<script>
+const PALETTE = `
+  palette
+    - #13294B
+    - #E84A27
+    - #4A6A9B
+    - #8A94A6`;
+const BLOCKS = {
+'ig-macro': `infographic list-grid-badge-card
+design
+  structure
+    type list-grid
+    columns 3
+    gap 16
+data
+  lists
+    - label Growth slows
+      desc ISM New Orders drifts from 55.5 to about 52 by mid-2027
+      icon chart line variant
+    - label Inflation stays high
+      desc CPI holds above 4% into early 2027, double the Fed target
+      icon fire
+    - label Stagflation tilt
+      desc 65% base case: favour essential demand and pricing power
+      icon shield check
+theme${PALETTE}`,
+'ig-thesis': `infographic list-grid-badge-card
+design
+  structure
+    type list-grid
+    columns 2
+    gap 16
+data
+  lists
+    - label Defensive demand
+      desc Health care and prescriptions are needed in any economy
+      icon hospital building
+    - label Market leader
+      desc Express Scripts handles 31% of U.S. prescription claims
+      icon trophy
+    - label Inflation resilience
+      desc Contracts reprice annually, passing through higher costs
+      icon cash sync
+    - label Deep discount
+      desc 8.2x earnings vs. 14.5x UnitedHealth; EPS +46% to 2027
+      icon tag
+theme${PALETTE}`,
+'ig-val': `infographic chart-bar-plain-text
+data
+  values
+    - label Price today
+      value 270
+    - label Bear (P/E)
+      value 240
+    - label Our target
+      value 318
+    - label Base (P/E)
+      value 333
+    - label Consensus
+      value 343
+    - label Bull (P/E)
+      value 366
+    - label DCF base
+      value 416
+theme
+  palette
+    - #B9C0CC
+    - #4A6A9B
+    - #E84A27
+    - #4A6A9B
+    - #8A94A6
+    - #4A6A9B
+    - #13294B`,
+'ig-risk': `infographic list-grid-candy-card-lite
+design
+  structure
+    type list-grid
+    columns 4
+    gap 14
+data
+  lists
+    - label PBM reform
+      desc Jan 2027 rules could cut Express Scripts fees
+      icon gavel
+    - label Client losses
+      desc Large employer or plan contracts
+      icon account remove
+    - label Medical costs
+      desc Cost trend near 9% outpacing premiums
+      icon medical bag
+    - label Lasting discount
+      desc Market keeps pricing PBMs as broken
+      icon trending down
+theme${PALETTE}`
+};
+const igs = {};
+function renderAll() {
+  for (const [id, syntax] of Object.entries(BLOCKS)) {
+    const ig = new AntVInfographic.Infographic({ container: '#' + id, width: '100%', height: '100%' });
+    const icons = window.IG_ICONS || {};
+    ig.render(syntax.replace(/^(\s+icon )(.+)$/gm, (m, p, k) => icons[k] ? p + icons[k] : m));
+    igs[id] = ig;
+  }
+}
+if (new URLSearchParams(location.search).has('print')) document.body.classList.add('print');
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(renderAll, renderAll);
+document.getElementById('export').onclick = async () => {
+  for (const [id, ig] of Object.entries(igs)) {
+    const url = await ig.toDataURL({ type: 'svg' });
+    const a = document.createElement('a'); a.href = url; a.download = `cigna-${id}.svg`; a.click();
+  }
+};
+</script>
+</body>
+</html>
